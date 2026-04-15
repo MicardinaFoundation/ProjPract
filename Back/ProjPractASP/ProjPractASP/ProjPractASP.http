@@ -1,0 +1,6 @@
+@ProjPractASP_HostAddress = http://localhost:5219
+
+GET {{ProjPractASP_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

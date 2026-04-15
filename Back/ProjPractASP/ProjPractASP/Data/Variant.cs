@@ -1,0 +1,46 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ProjPractASP.Data
+{
+    public class Variant
+    {
+        [Key]
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Код компании
+        /// </summary>
+        public int CompanyCode { get; set; }
+
+        /// <summary>
+        /// Код клиента
+        /// </summary>
+        public int ClientCompanyCode { get; set; }
+        /// <summary>
+        /// Код документа
+        /// </summary>
+        public int DocumentCode { get; set; }
+
+        /// <summary>
+        /// Дата публикации документа
+        /// </summary>
+        public DateTime DocumentData { get; set; }
+
+        /// <summary>
+        /// Вид документа:
+        /// Если true - Счёт;
+        /// Если false - Платёж;
+        /// </summary>
+        public bool IsDocumentPayment { get; set; }
+
+        /// <summary>
+        /// Условие платежа
+        /// </summary>
+        public int TermsOfPayment { get; set; }
+
+        /// <summary>
+        /// Сумма платежа
+        /// </summary>
+        public double PaymentCoust { get; set; }
+    }
+}
