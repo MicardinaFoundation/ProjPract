@@ -7,19 +7,19 @@
 // }
 type Variant = {
     id: number;
-    namsName: string;
-    name: string;
-    numb: number;
-    description: string;
-    groupId: string;
-    createdAt: string;
-    updatedAt: string;
-
+    CompanyCode: string;
+    CompanyName: string;
+    DocumentCode: number;
+    DocumentData: string;
+    IsDocumentPayment: string;
+    TermsOfPayment: string;
+    PaymentCoust: string;
 }
 
-type Category = {
-    idChanged: number;
-    cathegories: string;
+type Company = {
+    id: number;
+    CompanyCode: number;
+    CompanyName: string;
 }
 // "id": 23,
 //             "namsName": "MAX",

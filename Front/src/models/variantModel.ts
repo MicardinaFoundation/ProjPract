@@ -7,42 +7,48 @@ import React from "react";
 export default () => {
   //const [data, setData] = React.useState<Variant[]>(studentDataSource);
   const [data, setData] = React.useState<Variant[]>([]);
+  const [dataHome, setHomeData] = React.useState<Variant[]>([]);
   const { options, setOptions } = useModel('variantCathModel');
   const { refresh } = useModel('@@initialState');
+  //let lData: Variant[];
+  let cData: Company[];
 
+  function loadVariants() {
+    request('/api/Home/GetHome').then((data: Variant[]) => {
+      //lData = data;
+      //console.log(data);
 
-  const loadVariants = () => {
-    request('/api/Calculator/GetVariant').then((data: Variant[]) => {
-      loadCategories();
       setData(data);
-    }).catch((resp: any) => {
-      if (resp.response.status == 401) {
-        localStorage.removeItem("token");
-        localStorage.removeItem("userName");
-        //console.log('redf');
-        refresh();
-      }
-      message.error(ErrorHandler(resp.response.status))
+      // lData = data;
+      // loadCategories();
     })
-
+      .catch((resp: any) => {
+        message.error(ErrorHandler(resp.response.status))
+      })
   }
+  function loadPaymentToInvoiceVariants() {
+    console.log("asdasd");
+    request('/api/Home/GetPayment').then((data: Variant[]) => {
+      //lData = data;
+      console.log(data);
+
+      setHomeData(data);
+      // lData = data;
+      // loadCategories();
+    })
+      .catch((resp: any) => {
+        message.error(ErrorHandler(resp.response.status))
+      })
+  }
+
   const loadCategories = () => {
-    request('/api/Calculator/CategoriesList').then((data: Category[]) => {
-      setOptions(data);
+    request('/api/Home/CompanyView').then((dataCp: Company[]) => {
+      cData = dataCp;
+      setOptions(dataCp);
     }).catch((resp: any) => {
       message.error(ErrorHandler(resp.response.status))
     })
   }
-  // function ConvertGroupIdToString(data: Variant[]) {
-  //     setCData(data);
-  //   if (options == null) loadCategories;
-  //   // data.forEach((el) => {
-  //   //   if (parseInt(el.groupId) < options.length) el.groupId = options[parseInt(el.groupId)].cathegories;
-  //   //   else el.groupId = `<NULL GROUP FOR THIS ID> | <ID = ${el.groupId}> <${el.name}>`
-  //   // })
-  //   return data
-  // }
 
-
-  return { data, setData, loadVariants, loadCategories };
+  return { data, dataHome, setData, setHomeData, loadVariants, loadCategories, loadPaymentToInvoiceVariants };
 };

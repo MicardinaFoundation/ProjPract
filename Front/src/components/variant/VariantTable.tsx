@@ -5,7 +5,7 @@ import { Column, Pie } from "@ant-design/charts";
 import * as XLSX from 'xlsx';
 
 export default function (props: any) {
-    const { data, setData, loadVariants, loadCategories } = useModel('variantModel');
+    const { data, setData, loadVariants } = useModel('variantModel');
     const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, handleCreateCancel } = useModel('variantAddModel');
     const { options, setOptions } = useModel('variantCathModel');
 
@@ -26,47 +26,51 @@ export default function (props: any) {
 
     const studentColumns: TableProps<any>['columns'] = [
         {
-            title: 'Имя',
-            dataIndex: 'name',
-            key: 'name',
+            title: 'Филиал-код',
+            dataIndex: 'companyCode',
+            key: 'companyCode',
         },
         {
-            title: 'Фамилия',
-            dataIndex: 'namsName',
-            key: 'namsName',
+            title: 'Филиал название',
+            dataIndex: 'companyName',
+            key: 'companyName',
         },
         {
-            title: 'Описание',
-            dataIndex: 'description',
-            key: 'description',
+            title: 'Код клиента',
+            dataIndex: 'clientCompanyCode',
+            key: 'clientCompanyCode',
         },
         {
-            title: 'Номер',
-            dataIndex: 'numb',
-            key: 'numb',
+            title: 'Номер документа',
+            dataIndex: 'documentCode',
+            key: 'documentCode',
         },
         {
-            title: 'Группа',
-            dataIndex: 'groupId',
-            key: 'groupId',
-            width: 150
+            title: 'Дата документа',
+            dataIndex: 'documentData',
+            key: 'documentData',
         },
         {
-            title: 'Был создан в',
-            dataIndex: 'createdAt',
-            key: 'numb',
+            title: 'Вид документа',
+            dataIndex: 'documentPayment',
+            key: 'documentPayment',
         },
         {
-            title: 'Обновлен в',
-            dataIndex: 'updatedAt',
-            key: 'updatedAt',
+            title: 'Условие платежа',
+            dataIndex: 'termsOfPayment',
+            key: 'termsOfPayment',
+        },
+        {
+            title: 'Сумма документа',
+            dataIndex: 'paymentCoust',
+            key: 'paymentCoust',
         },
         {
             title: 'Действия',
             key: 'action',
             render: (_, record) => <Space>
                 <a onClick={() => handleStudentEditStart(record.id)}>Edit</a>
-                <a onClick={() => handleDiplicate(record.id)}>Diplicate</a>
+                {/* <a onClick={() => handleDiplicate(record.id)}>Diplicate</a> */}
                 <Popconfirm
                     title="Delete this value?"
                     okText="Yes"
@@ -98,84 +102,84 @@ export default function (props: any) {
 
 
 
-    const calculateGraphData = () => {
-        let dt = options.map(item => ({
-            groupName: item.cathegories,
-            id: item.idChanged,
-            count: 0
-        }))
+    // const calculateGraphData = () => {
+    //     let dt = options.map(item => ({
+    //         groupName: item.cathegories,
+    //         id: item.idChanged,
+    //         count: 0
+    //     }))
 
-        for (let i = 0; i < dt.length; i++) {
-            let sum = 0;
-            for (let j = 0; j < data.length; j++) {
-                if (dt[i].id == parseInt(data[j].groupId)) sum++
-            }
-            dt[i].count = sum
-        }
+    //     for (let i = 0; i < dt.length; i++) {
+    //         let sum = 0;
+    //         for (let j = 0; j < data.length; j++) {
+    //             if (dt[i].id == parseInt(data[j].CompanyCode)) sum++
+    //         }
+    //         dt[i].count = sum
+    //     }
 
-        const cleanData = dt.map(item => ({
-            type: item.groupName,
-            value: item.count
-        }))
-        console.log(dt);
-        return cleanData;
-    };
+    //     const cleanData = dt.map(item => ({
+    //         type: item.groupName,
+    //         value: item.count
+    //     }))
+    //     console.log(dt);
+    //     return cleanData;
+    // };
 
-    const cleanData = calculateGraphData();
-    const config = {
-        data: cleanData,
-        xField: 'type',
-        yField: 'value',
-        colorField: 'type',
-    };
-    <Column {...config} />;
+    // const cleanData = calculateGraphData();
+    // const config = {
+    //     data: cleanData,
+    //     xField: 'type',
+    //     yField: 'value',
+    //     colorField: 'type',
+    // };
+    // <Column {...config} />;
     // const config = {
     //     data: cleanData,
     //     angleField: 'value',
     //     colorField: 'type'
     // }
 
-    const exportDataToXslx = (data: any[]) => {
+    // const exportDataToXslx = (data: any[]) => {
 
-        const preparedData = data.map(item => ({
-            'Имя': item.name,
-            'Фамилия': item.namsName,
-            'Номер': item.numb,
-            'Описание': item.description,
-            'Группа': item.groupId,
-        }))
-
-
-
-        const worksheet = XLSX.utils.json_to_sheet(preparedData);
-        const workbook = XLSX.utils.book_new();
-        XLSX.utils.book_append_sheet(workbook, worksheet, 'Data');
-        XLSX.writeFile(workbook, `data(${Date.now()}).xlsx`);
-    }
+    //     const preparedData = data.map(item => ({
+    //         'Имя': item.name,
+    //         'Фамилия': item.namsName,
+    //         'Номер': item.numb,
+    //         'Описание': item.description,
+    //         'Группа': item.groupId,
+    //     }))
 
 
 
-    const handleDiplicate = (id: number) => {
-        request(`/api/Calculator/DiplicateVariant${id}`, { method: 'PUT', data: id }).then((data: any) => {
-            loadVariants();
-            console.log(data)
-        }).catch((resp: any) => {
-            message.error(ErrorHandler(resp.response.status) + `. /api/Calculator/DiplicateVariant${id}`)
-        })
-    }
+    //     const worksheet = XLSX.utils.json_to_sheet(preparedData);
+    //     const workbook = XLSX.utils.book_new();
+    //     XLSX.utils.book_append_sheet(workbook, worksheet, 'Data');
+    //     XLSX.writeFile(workbook, `data(${Date.now()}).xlsx`);
+    // }
+
+
+
+    // const handleDiplicate = (id: number) => {
+    //     request(`/api/Calculator/DiplicateVariant${id}`, { method: 'PUT', data: id }).then((data: any) => {
+    //         loadVariants();
+    //         console.log(data)
+    //     }).catch((resp: any) => {
+    //         message.error(ErrorHandler(resp.response.status) + `. /api/Calculator/DiplicateVariant${id}`)
+    //     })
+    // }
 
     return (
         <>
             <Space>
                 <Button onClick={() => setIsModalCreateOpen(true)}>Add Student</Button>
-                <span>Количество студентов: {data.length}</span>
-                <Button onClick={() => exportDataToXslx(data)}>Export Contacts</Button>
+                <span>Количество данных: {data.length}</span>
+                {/* <Button onClick={() => exportDataToXslx(data)}>Export Contacts</Button> */}
             </Space>
 
             <Table dataSource={convData} columns={studentColumns} />;
             {/* <Pie {...config} /> */}
-            <h2>Диаграмма кол-ва пользователей по группам</h2>
-            <Column {...config} />;
+            {/* <h2>Диаграмма кол-ва пользователей по группам</h2> */}
+            {/* <Column {...config} />; */}
         </>
     );
 }

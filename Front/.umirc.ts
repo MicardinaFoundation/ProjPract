@@ -4,8 +4,9 @@ export default defineConfig({
   routes: [
     { path: "/", component: "index" },
     { path: "/join", component: "join" },
+    { path: "/WalletAggr", component: "WalletAggr" },
   ],
-  access:{},
+  access: {},
   request: {},
   initialState: {},
   model: {},

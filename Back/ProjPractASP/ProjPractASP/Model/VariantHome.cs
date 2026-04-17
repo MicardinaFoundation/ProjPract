@@ -1,0 +1,122 @@
+﻿using System.ComponentModel.DataAnnotations;
+
+namespace ProjPractASP.Model
+{
+    public class VariantHome
+    {
+        [Key]
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Код компании
+        /// </summary>
+        public int CompanyCode { get; set; }
+        /// <summary>
+        /// Название компании
+        /// </summary>
+        public string CompanyName { get; set; }
+
+
+        /// <summary>
+        /// Код клиента
+        /// </summary>
+        public int ClientCompanyCode { get; set; }
+        /// <summary>
+        /// Код документа
+        /// </summary>
+        public int DocumentCode { get; set; }
+
+        /// <summary>
+        /// Дата публикации документа
+        /// </summary>
+        public DateTime DocumentData { get; set; }
+
+        /// <summary>
+        /// Вид документа
+        /// </summary>
+        public string DocumentPayment { get; set; }
+
+        /// <summary>
+        /// Условие платежа
+        /// </summary>
+        public int TermsOfPayment { get; set; }
+
+        /// <summary>
+        /// Сумма платежа
+        /// </summary>
+        public double PaymentCoust { get; set; }
+
+    }
+    public class VariantPayment
+    {
+        [Key]
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Код компании
+        /// </summary>
+        public int CompanyCode { get; set; }
+        /// <summary>
+        /// Название компании
+        /// </summary>
+        public string CompanyName { get; set; }
+
+
+        /// <summary>
+        /// Код клиента
+        /// </summary>
+        public int ClientCompanyCode { get; set; }
+        /// <summary>
+        /// Номер док. счёта
+        /// </summary>
+        public int DocumentCheckNum { get; set; }
+
+        /// <summary>
+        /// Дата док. счёта
+        /// </summary>
+        public DateTime DocumentCheckData { get; set; }
+
+
+        /// <summary>
+        /// Условие платежа
+        /// </summary>
+        public int TermsOfPayment { get; set; }
+
+        /// <summary>
+        /// Номер док. платежа
+        /// </summary>
+        public int DocumentPaymentNum { get; set; }
+
+        /// <summary>
+        /// Дата док. платежа
+        /// </summary>
+        public DateTime DocumentPaymentData { get; set; }
+
+        /// <summary>
+        /// Кол-во дней до оплаты
+        /// </summary>
+        public int PaydayCount { get; set; }
+
+
+
+        /// <summary>
+        /// Сумма счёта
+        /// </summary>
+        public double CheckCoust { get; set; }
+        /// <summary>
+        /// Сумма платежа
+        /// </summary>
+        public double PaymentCoust { get; set; }
+
+
+        /// <summary>
+        /// Сумма платежа к счету
+        /// </summary>
+        public double PaymentToInvoiceAmount { get; set; }
+        /// <summary>
+        /// Остаток
+        /// </summary>
+        public double RemainingAmount { get; set; }
+
+    }
+}

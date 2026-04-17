@@ -1,11 +1,16 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Reflection.Metadata;
+using System.Xml.Linq;
+using Microsoft.AspNetCore.Mvc;
 using ProjPractASP.Data;
 using ProjPractASP.Model;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace ProjPractASP.Controllers
 {
     [ApiController]
-    [Route("[controller]")]
+    [Route("api/[controller]")]
     public class HomeController : Controller
     {
         private readonly ILogger<HomeController> _logger;
@@ -81,6 +86,193 @@ namespace ProjPractASP.Controllers
         {
             return _context.Variants.ToList();
         }
+
+        #region - Get view -
+
+        [HttpGet("GetHome")]
+        public List<VariantHome> GetHome()
+        {
+            var l = _context.Variants.ToList();
+            List<VariantHome> a = new();
+            for (int i = 0; i < l.Count; i++)
+            {
+                var cName = _context.Company.FirstOrDefault(x => x.CompanyCode == l[i].CompanyCode);
+                a.Add(new VariantHome
+                {
+                    Id = l[i].Id,
+                    CompanyCode = l[i].CompanyCode,
+                    CompanyName = cName == null ? $"company:<NULL>\nCompanyCone: {l[i].CompanyCode}" : cName.CompanyName,
+                    ClientCompanyCode = l[i].ClientCompanyCode,
+                    DocumentCode = l[i].DocumentCode,
+                    DocumentData = l[i].DocumentData,
+                    DocumentPayment = l[i].IsDocumentPayment ? "Счёт" : "Платёж",
+                    TermsOfPayment = l[i].TermsOfPayment,
+                    PaymentCoust = l[i].PaymentCoust,
+                });
+            }
+            return a;
+        }
+
+        private static int CalculateWorkingDays(DateTime startDate, DateTime endDate)
+        {
+            int days = 0;
+            for (DateTime date = startDate; date <= endDate; date = date.AddDays(1))
+            {
+                if (date.DayOfWeek != DayOfWeek.Saturday && date.DayOfWeek != DayOfWeek.Sunday)
+                {
+                    days++;
+                }
+            }
+            return days;
+        }
+
+        private List<VariantPayment> PaymentsPerClients(int client)
+        {
+            List<VariantPayment> results = new();
+            List<Variant> billList = _context.Variants.ToList()
+                .FindAll(x => x.ClientCompanyCode == client)
+                .FindAll(x => x.IsDocumentPayment == true);
+
+            List<Variant> paymentList = _context.Variants.ToList()
+                .FindAll(x => x.ClientCompanyCode == client)
+                .FindAll(x => x.IsDocumentPayment == false);
+
+
+
+            foreach (var invoice in billList)
+            {
+                var remainingAmount = invoice.PaymentCoust;
+                double deposit =0;
+                List<Variant> usedPayments = new();
+
+                // Сортируем платежи по дате (от ранних к поздним)
+                var sortedPayments = paymentList.OrderBy(p => p.DocumentData).ToList();
+
+                foreach (var payment in sortedPayments)
+                {
+                    if (usedPayments.Contains(payment)) continue; // Пропускаем уже использованные платежи
+
+                    //// Проверяем, относится ли платёж к данному счёту (по коду клиента и филиалу)
+                    int daysToPayment;
+                    //if (payment.ClientCode == invoice.ClientCode && payment.BranchCode == invoice.BranchCode)
+                    var a = (invoice.DocumentData - payment.DocumentData).Days;
+                    var b = (payment.DocumentData - invoice.DocumentData).Days;
+                    //int daysToPayment = DateTime.Compare(invoice.DocumentData, payment.DocumentData);
+                    // Рассчитываем количество дней до оплаты
+                    if (a > b)
+                    {
+                        daysToPayment = (payment.DocumentData.Date - invoice.DocumentData.Date).Days;
+                    }
+                    else
+                    {
+                        daysToPayment = (invoice.DocumentData.Date - payment.DocumentData.Date).Days*-1;
+                    }
+
+
+                    // Определяем сумму платежа, которая относится к данному счёту
+                    double paymentToInvoiceAmount;
+
+                    if (b > 0)
+                    {
+                        if (billList.FindIndex(x => x == invoice) == 0)
+                        {
+                            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
+                        }
+                        else
+                        {
+                            paymentToInvoiceAmount = remainingAmount - Math.Min(remainingAmount, payment.PaymentCoust);
+                        }
+                        remainingAmount -= payment.PaymentCoust;
+                    }
+                    else
+                    {
+                        if (billList.FindIndex(x => x == invoice) == 0)
+                        {
+                            deposit = invoice.PaymentCoust;
+                            
+                            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
+                        }
+                        else
+                        {
+                            if (deposit > 0)
+                            {
+                                paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
+                            }
+                            paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
+                        }
+                        remainingAmount -= payment.PaymentCoust;
+                    }
+
+
+
+                    var cName = _context.Company.FirstOrDefault(x => x.CompanyCode == payment.CompanyCode);
+
+
+                    // Добавляем результат в список
+                    results.Add(new VariantPayment
+                    {
+                        Id = payment.Id,
+                        CompanyCode = payment.CompanyCode,
+                        CompanyName = cName == null ? $"company:<NULL>\nCompanyCone: {payment.CompanyCode}" : cName.CompanyName,
+                        ClientCompanyCode = payment.ClientCompanyCode,
+                        DocumentCheckNum = invoice.DocumentCode,
+                        DocumentCheckData = invoice.DocumentData,
+                        TermsOfPayment = invoice.TermsOfPayment,
+                        DocumentPaymentNum = payment.DocumentCode,
+                        DocumentPaymentData = payment.DocumentData,
+                        PaydayCount = daysToPayment,
+                        CheckCoust = invoice.PaymentCoust,
+                        PaymentCoust = payment.PaymentCoust,
+                        PaymentToInvoiceAmount = Math.Min(remainingAmount, payment.PaymentCoust),
+                        RemainingAmount = paymentToInvoiceAmount
+                    });
+
+                    // Обновляем оставшуюся сумму по счёту
+                    //remainingAmount -= payment.PaymentCoust;
+
+                    //if (remainingAmount < 0) remainingAmount *=-1;
+                    // Помечаем платёж как использованный
+                    usedPayments.Add(payment);
+
+                    // Если счёт полностью оплачен, прерываем цикл
+                    //if (remainingAmount <= 0)
+                    //{
+                    //    var o = 0;
+                    //    break;
+                    //}
+                    //else
+                    //{
+                    //    var o = 0;
+                    //}
+                    if (remainingAmount <= 0) break;
+                }
+
+            }
+
+            return results;
+        }
+
+
+        [HttpGet("GetPayment")]
+        public List<VariantPayment> GetPayments()
+        {
+            var l = _context.Variants.ToList().DistinctBy(u => u.ClientCompanyCode).ToList();
+            List<VariantPayment> a = new();
+            for (int i = 0; i < l.Count; i++)
+            {
+                var c = PaymentsPerClients(l[i].ClientCompanyCode);
+                for (int j = 0; j < c.Count; j++)
+                {
+                    a.Add(c[j]);
+                }
+            }
+            return a;
+        }
+
+
+        #endregion
+
+
 
 
         [HttpPut]

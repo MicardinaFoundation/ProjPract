@@ -2,7 +2,7 @@
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "Get",
-    "RelativePath": "Home",
+    "RelativePath": "api/Home",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -22,7 +22,7 @@
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "Put",
-    "RelativePath": "Home",
+    "RelativePath": "api/Home",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -48,7 +48,7 @@
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "Delete",
-    "RelativePath": "Home",
+    "RelativePath": "api/Home",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -64,7 +64,7 @@
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "PutCompany",
-    "RelativePath": "Home/CompanyAdd",
+    "RelativePath": "api/Home/CompanyAdd",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -90,7 +90,7 @@
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "DeleteListCathegories",
-    "RelativePath": "Home/CompanyDelete",
+    "RelativePath": "api/Home/CompanyDelete",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -106,7 +106,7 @@
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "GetCompanys",
-    "RelativePath": "Home/CompanyView",
+    "RelativePath": "api/Home/CompanyView",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -114,6 +114,46 @@
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Data.CompanyVariant, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "GetHome",
+    "RelativePath": "api/Home/GetHome",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.VariantHome, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "GetPayments",
+    "RelativePath": "api/Home/GetPayment",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.VariantPayment, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
         "MediaTypes": [
           "text/plain",
           "application/json",

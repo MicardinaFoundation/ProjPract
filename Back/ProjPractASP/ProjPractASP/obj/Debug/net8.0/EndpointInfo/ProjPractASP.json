@@ -5,7 +5,7 @@
     "version": "1.0"
   },
   "paths": {
-    "/Home/CompanyView": {
+    "/api/Home/CompanyView": {
       "get": {
         "tags": [
           "Home"
@@ -43,7 +43,7 @@
         }
       }
     },
-    "/Home/CompanyAdd": {
+    "/api/Home/CompanyAdd": {
       "put": {
         "tags": [
           "Home"
@@ -91,7 +91,7 @@
         }
       }
     },
-    "/Home/CompanyDelete": {
+    "/api/Home/CompanyDelete": {
       "delete": {
         "tags": [
           "Home"
@@ -113,7 +113,7 @@
         }
       }
     },
-    "/Home": {
+    "/api/Home": {
       "get": {
         "tags": [
           "Home"
@@ -213,6 +213,82 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Home/GetHome": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantHome"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantHome"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantHome"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Home/GetPayment": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantPayment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantPayment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantPayment"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -351,6 +427,110 @@
             "format": "int32"
           },
           "paymentCoust": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VariantHome": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "clientCompanyCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentData": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "documentPayment": {
+            "type": "string",
+            "nullable": true
+          },
+          "termsOfPayment": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "paymentCoust": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "VariantPayment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          },
+          "clientCompanyCode": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentCheckNum": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentCheckData": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "termsOfPayment": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentPaymentNum": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "documentPaymentData": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "paydayCount": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "checkCoust": {
+            "type": "number",
+            "format": "double"
+          },
+          "paymentCoust": {
+            "type": "number",
+            "format": "double"
+          },
+          "paymentToInvoiceAmount": {
+            "type": "number",
+            "format": "double"
+          },
+          "remainingAmount": {
             "type": "number",
             "format": "double"
           }

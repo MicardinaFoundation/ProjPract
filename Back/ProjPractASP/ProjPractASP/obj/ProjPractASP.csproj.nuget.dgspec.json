@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj": {}
+    "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj": {}
   },
   "projects": {
-    "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj": {
+    "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj",
+        "projectUniqueName": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj",
         "projectName": "ProjPractASP",
-        "projectPath": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj",
+        "projectPath": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj",
         "packagesPath": "C:\\Users\\Msk\\.nuget\\packages\\",
-        "outputPath": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\obj\\",
+        "outputPath": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

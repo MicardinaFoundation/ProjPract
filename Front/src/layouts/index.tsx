@@ -8,7 +8,11 @@ const { Header, Content, Footer } = Layout;
 const items = [
   {
     key: 'home',
-    label: <Link to="/">Дом</Link>
+    label: <Link to="/">Полный список</Link>
+  },
+  {
+    key: 'WalletAggr',
+    label: <Link to="/WalletAggr">Поиск платежей</Link>
   },
   // {
   //   key: 'join',

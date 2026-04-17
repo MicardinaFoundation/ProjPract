@@ -8,7 +8,7 @@ import VariantTable from '@/components/variant/VariantTable';
 import VariantSearchForm from '@/components/variant/VariantSearchForm';
 
 const DocsPage = () => {
-  const { data, setData, loadVariants, loadCategories } = useModel('variantModel');
+  const { data, setData, loadVariants } = useModel('variantModel');
   const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, handleCreateCancel } = useModel('variantAddModel');
   const { refresh } = useModel('@@initialState');
 

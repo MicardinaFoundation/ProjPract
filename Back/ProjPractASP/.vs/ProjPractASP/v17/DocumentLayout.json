@@ -1,45 +1,53 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "E:\\ProjectPracticum\\Back\\ProjPractASP\\",
+  "WorkspaceRootPath": "E:\\ProjPract\\Back\\ProjPractASP\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\data\\variant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\model\\varianthome.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\varianthome.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\data\\variant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\data\\variant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\model\\companyadddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\companyadddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\data\\companyvariant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\data\\companyvariant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\data\\companyvariant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\model\\variantadddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\model\\companyadddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\companyadddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\model\\variantadddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\variantadddto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\controllers\\weatherforecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\weatherforecast.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projectpracticum\\back\\projpractasp\\projpractasp\\migrations\\20260414170430_add-company.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|e:\\projpract\\back\\projpractasp\\projpractasp\\migrations\\20260414170430_add-company.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\migrations\\20260414170430_add-company.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -50,15 +58,27 @@
       "DocumentGroups": [
         {
           "DockedWidth": 227,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 4,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 5,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\appsettings.json",
+              "RelativeDocumentMoniker": "ProjPractASP\\appsettings.json",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\appsettings.json",
+              "RelativeToolTip": "ProjPractASP\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-04-16T12:10:12.998Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
               "Title": "20260414170430_add-company.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260414170430_add-company.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260414170430_add-company.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Migrations\\20260414170430_add-company.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260414170430_add-company.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260414170430_add-company.cs",
               "RelativeToolTip": "ProjPractASP\\Migrations\\20260414170430_add-company.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -66,11 +86,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "Program.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Program.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Program.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Program.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Program.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Program.cs",
               "RelativeToolTip": "ProjPractASP\\Program.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -78,11 +98,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "CalculationDbContext.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Data\\CalculationDbContext.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\CalculationDbContext.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Data\\CalculationDbContext.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Data\\CalculationDbContext.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\CalculationDbContext.cs",
               "RelativeToolTip": "ProjPractASP\\Data\\CalculationDbContext.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -92,11 +112,11 @@
               "$type": "Document",
               "DocumentIndex": 0,
               "Title": "HomeController.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\HomeController.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Controllers\\HomeController.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\HomeController.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\HomeController.cs",
               "RelativeToolTip": "ProjPractASP\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAAFIAAAAAAAAAAAAtwHsAAAAQAAAAAAAAAA==",
+              "ViewState": "AgIAALYAAAAAAAAAAAAAAL4AAAA7AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-14T14:12:30.29Z",
               "EditorCaption": ""
@@ -105,15 +125,15 @@
         },
         {
           "DockedWidth": 173,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 6,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "WeatherForecast.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\WeatherForecast.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\WeatherForecast.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\WeatherForecast.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\WeatherForecast.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\WeatherForecast.cs",
               "RelativeToolTip": "ProjPractASP\\WeatherForecast.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -121,11 +141,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "WeatherForecastController.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\WeatherForecastController.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\WeatherForecastController.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Controllers\\WeatherForecastController.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\WeatherForecastController.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\WeatherForecastController.cs",
               "RelativeToolTip": "ProjPractASP\\Controllers\\WeatherForecastController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAiwAYAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -133,11 +153,11 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "VariantAddDto.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Model\\VariantAddDto.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\VariantAddDto.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\VariantAddDto.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Model\\VariantAddDto.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\VariantAddDto.cs",
               "RelativeToolTip": "ProjPractASP\\Model\\VariantAddDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAACAAAAAiAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
@@ -145,40 +165,53 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "Variant.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Data\\Variant.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\Variant.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Data\\Variant.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Data\\Variant.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\Variant.cs",
               "RelativeToolTip": "ProjPractASP\\Data\\Variant.cs",
-              "ViewState": "AgIAABIAAAAAAAAAAAAowA0AAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAQwBUAAAAfAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-14T14:19:42.703Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "CompanyAddDto.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Model\\CompanyAddDto.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\CompanyAddDto.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\CompanyAddDto.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Model\\CompanyAddDto.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\CompanyAddDto.cs",
               "RelativeToolTip": "ProjPractASP\\Model\\CompanyAddDto.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAhAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-14T17:02:26.402Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "CompanyVariant.cs",
-              "DocumentMoniker": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Data\\CompanyVariant.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\CompanyVariant.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Data\\CompanyVariant.cs",
-              "ToolTip": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\Data\\CompanyVariant.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\CompanyVariant.cs",
               "RelativeToolTip": "ProjPractASP\\Data\\CompanyVariant.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAAeAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-04-14T17:00:51.217Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "VariantHome.cs",
+              "DocumentMoniker": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\VariantHome.cs",
+              "RelativeDocumentMoniker": "ProjPractASP\\Model\\VariantHome.cs",
+              "ToolTip": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\VariantHome.cs",
+              "RelativeToolTip": "ProjPractASP\\Model\\VariantHome.cs",
+              "ViewState": "AgIAAEIAAAAAAAAAAAAiwHAAAAAhAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-04-17T10:36:58.58Z",
+              "EditorCaption": ""
             }
           ]
         }

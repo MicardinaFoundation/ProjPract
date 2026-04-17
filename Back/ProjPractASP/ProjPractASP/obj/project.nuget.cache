@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "jgxLXYD83vY=",
+  "dgSpecHash": "9ogIT4d5wOA=",
   "success": true,
-  "projectFilePath": "E:\\ProjectPracticum\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj",
+  "projectFilePath": "E:\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\ProjPractASP.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\Msk\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\Msk\\.nuget\\packages\\microsoft.bcl.asyncinterfaces\\6.0.0\\microsoft.bcl.asyncinterfaces.6.0.0.nupkg.sha512",
