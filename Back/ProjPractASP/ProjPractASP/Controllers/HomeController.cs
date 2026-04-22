@@ -138,26 +138,27 @@ namespace ProjPractASP.Controllers
                 .FindAll(x => x.IsDocumentPayment == false);
 
 
+            double lastRemainingAmount = 0;
+            double carryOver = 0; // перенос переплаты
 
             foreach (var invoice in billList)
             {
+                //double prevAmount;
                 var remainingAmount = invoice.PaymentCoust;
-                double deposit =0;
+                double deposit = 0;
                 List<Variant> usedPayments = new();
+                List<VariantPayment> resultList = new();
 
                 // Сортируем платежи по дате (от ранних к поздним)
                 var sortedPayments = paymentList.OrderBy(p => p.DocumentData).ToList();
-
                 foreach (var payment in sortedPayments)
                 {
                     if (usedPayments.Contains(payment)) continue; // Пропускаем уже использованные платежи
 
                     //// Проверяем, относится ли платёж к данному счёту (по коду клиента и филиалу)
                     int daysToPayment;
-                    //if (payment.ClientCode == invoice.ClientCode && payment.BranchCode == invoice.BranchCode)
                     var a = (invoice.DocumentData - payment.DocumentData).Days;
                     var b = (payment.DocumentData - invoice.DocumentData).Days;
-                    //int daysToPayment = DateTime.Compare(invoice.DocumentData, payment.DocumentData);
                     // Рассчитываем количество дней до оплаты
                     if (a > b)
                     {
@@ -165,51 +166,28 @@ namespace ProjPractASP.Controllers
                     }
                     else
                     {
-                        daysToPayment = (invoice.DocumentData.Date - payment.DocumentData.Date).Days*-1;
+                        daysToPayment = (invoice.DocumentData.Date - payment.DocumentData.Date).Days * -1;
                     }
 
+                    double paymentAmount = payment.PaymentCoust - carryOver;
 
-                    // Определяем сумму платежа, которая относится к данному счёту
-                    double paymentToInvoiceAmount;
+                    double applied = Math.Min(remainingAmount, paymentAmount);
 
-                    if (b > 0)
+                    if (carryOver > 0)
                     {
-                        if (billList.FindIndex(x => x == invoice) == 0)
-                        {
-                            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
-                        }
-                        else
-                        {
-                            paymentToInvoiceAmount = remainingAmount - Math.Min(remainingAmount, payment.PaymentCoust);
-                        }
-                        remainingAmount -= payment.PaymentCoust;
+                        remainingAmount -= carryOver;   
+                        carryOver = paymentAmount - applied;
                     }
                     else
                     {
-                        if (billList.FindIndex(x => x == invoice) == 0)
-                        {
-                            deposit = invoice.PaymentCoust;
-                            
-                            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
-                        }
-                        else
-                        {
-                            if (deposit > 0)
-                            {
-                                paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
-                            }
-                            paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
-                        }
-                        remainingAmount -= payment.PaymentCoust;
+                        remainingAmount -= paymentAmount;
+                        carryOver = paymentAmount - applied;
                     }
-
-
 
                     var cName = _context.Company.FirstOrDefault(x => x.CompanyCode == payment.CompanyCode);
 
-
                     // Добавляем результат в список
-                    results.Add(new VariantPayment
+                    var lst = new VariantPayment
                     {
                         Id = payment.Id,
                         CompanyCode = payment.CompanyCode,
@@ -223,9 +201,11 @@ namespace ProjPractASP.Controllers
                         PaydayCount = daysToPayment,
                         CheckCoust = invoice.PaymentCoust,
                         PaymentCoust = payment.PaymentCoust,
-                        PaymentToInvoiceAmount = Math.Min(remainingAmount, payment.PaymentCoust),
-                        RemainingAmount = paymentToInvoiceAmount
-                    });
+                        //PaymentToInvoiceAmount = remainingAmount == 0 ? payment.PaymentCoust : remainingAmount > 0 ? Math.Min(remainingAmount, payment.PaymentCoust) : payment.PaymentCoust + remainingAmount,
+                        PaymentToInvoiceAmount = applied,
+                        RemainingAmount = remainingAmount
+                    };
+                    results.Add(lst);
 
                     // Обновляем оставшуюся сумму по счёту
                     //remainingAmount -= payment.PaymentCoust;
@@ -233,19 +213,119 @@ namespace ProjPractASP.Controllers
                     //if (remainingAmount < 0) remainingAmount *=-1;
                     // Помечаем платёж как использованный
                     usedPayments.Add(payment);
+                    resultList.Add(lst);
 
                     // Если счёт полностью оплачен, прерываем цикл
-                    //if (remainingAmount <= 0)
-                    //{
-                    //    var o = 0;
-                    //    break;
-                    //}
-                    //else
-                    //{
-                    //    var o = 0;
-                    //}
                     if (remainingAmount <= 0) break;
+
                 }
+                //foreach (var payment in sortedPayments)
+                //{
+                //    if (usedPayments.Contains(payment)) continue; // Пропускаем уже использованные платежи
+
+                //    //// Проверяем, относится ли платёж к данному счёту (по коду клиента и филиалу)
+                //    int daysToPayment;
+                //    //if (payment.ClientCode == invoice.ClientCode && payment.BranchCode == invoice.BranchCode)
+                //    var a = (invoice.DocumentData - payment.DocumentData).Days;
+                //    var b = (payment.DocumentData - invoice.DocumentData).Days;
+                //    //int daysToPayment = DateTime.Compare(invoice.DocumentData, payment.DocumentData);
+                //    // Рассчитываем количество дней до оплаты
+                //    if (a > b)
+                //    {
+                //        daysToPayment = (payment.DocumentData.Date - invoice.DocumentData.Date).Days;
+                //    }
+                //    else
+                //    {
+                //        daysToPayment = (invoice.DocumentData.Date - payment.DocumentData.Date).Days*-1;
+                //    }
+
+
+                //    // Определяем сумму платежа, которая относится к данному счёту
+                //    double paymentToInvoiceAmount;
+
+                //    if (b > 0)
+                //    {
+                //        if (billList.FindIndex(x => x == invoice) == 0)
+                //        {
+                //            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
+                //        }
+                //        else
+                //        {
+                //            paymentToInvoiceAmount = remainingAmount - Math.Min(remainingAmount, payment.PaymentCoust);
+                //        }
+                //        remainingAmount -= payment.PaymentCoust;
+                //    }
+                //    else
+                //    {
+                //        if (billList.FindIndex(x => x == invoice) == 0)
+                //        {
+                //            deposit = invoice.PaymentCoust;
+                            
+                //            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
+                //        }
+                //        else
+                //        {
+                //            if (deposit > 0)
+                //            {
+                //                paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
+                //            }
+                //            paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
+                //        }
+                //        //if (remainingAmount > 0)
+                //        //{
+                //        //}
+                //        //else
+                //        //{
+                //        //    remainingAmount += payment.PaymentCoust;
+                //        //}
+                //        remainingAmount -= payment.PaymentCoust;
+                //    }
+
+                //    //if (paymentToInvoiceAmount < 0)
+                //    //{
+                //    //    paymentToInvoiceAmount += remainingAmount;
+                //    //}
+
+                //    var cName = _context.Company.FirstOrDefault(x => x.CompanyCode == payment.CompanyCode);
+                //    double pina;
+                //    if (remainingAmount < 0)
+                //    {
+                //        pina = 0;
+                //    }
+                //    else
+                //    {
+                //        pina = 0;
+                //    }
+
+                //    // Добавляем результат в список
+                //    results.Add(new VariantPayment
+                //    {
+                //        Id = payment.Id,
+                //        CompanyCode = payment.CompanyCode,
+                //        CompanyName = cName == null ? $"company:<NULL>\nCompanyCone: {payment.CompanyCode}" : cName.CompanyName,
+                //        ClientCompanyCode = payment.ClientCompanyCode,
+                //        DocumentCheckNum = invoice.DocumentCode,
+                //        DocumentCheckData = invoice.DocumentData,
+                //        TermsOfPayment = invoice.TermsOfPayment,
+                //        DocumentPaymentNum = payment.DocumentCode,
+                //        DocumentPaymentData = payment.DocumentData,
+                //        PaydayCount = daysToPayment,
+                //        CheckCoust = invoice.PaymentCoust,
+                //        PaymentCoust = payment.PaymentCoust,
+                //        PaymentToInvoiceAmount = remainingAmount == 0 ? payment.PaymentCoust : remainingAmount > 0 ? Math.Min(remainingAmount, payment.PaymentCoust) : payment.PaymentCoust + remainingAmount,
+                //        RemainingAmount = paymentToInvoiceAmount - pina
+                //    });
+
+                //    // Обновляем оставшуюся сумму по счёту
+                //    //remainingAmount -= payment.PaymentCoust;
+
+                //    //if (remainingAmount < 0) remainingAmount *=-1;
+                //    // Помечаем платёж как использованный
+                //    usedPayments.Add(payment);
+
+                //    // Если счёт полностью оплачен, прерываем цикл
+                //    if (remainingAmount <= 0) break;
+                //}
 
             }
 
