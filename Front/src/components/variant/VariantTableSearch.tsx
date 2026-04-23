@@ -5,7 +5,7 @@ import { Column, Pie } from "@ant-design/charts";
 import * as XLSX from 'xlsx';
 
 export default function (props: any) {
-    const { data, setData,dataHome, loadVariants } = useModel('variantModel');
+    const { data, setData, dataHome, loadVariants } = useModel('variantModel');
     const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, handleCreateCancel } = useModel('variantAddModel');
     const { options, setOptions } = useModel('variantCathModel');
 
@@ -83,19 +83,47 @@ export default function (props: any) {
             key: 'remainingAmount',
         },
     ]
+    const dolColumns: TableProps<any>['columns'] = [
+        {
+            title: 'Филиал-код',
+            dataIndex: 'companyCode',
+            key: 'companyCode',
+        },
+        {
+            title: 'Филиал название',
+            dataIndex: 'companyName',
+            key: 'companyName',
+        },
+        {
+            title: 'Условие платежа',
+            dataIndex: 'termsOfPayment',
+            key: 'termsOfPayment',
+        },
+        {
+            title: 'Кол-во дней до оплаты',
+            dataIndex: 'paydayCount',
+            key: 'paydayCount',
+        },
+        {
+            title: 'Доля',
+            dataIndex: 'shareValue',
+            key: 'shareValue',
+        },
+    ]
 
 
     return (
         <>
-            <h2>Таблица платежей</h2>
+            <h2>Таблица «Платежи»</h2>
             <Space>
                 <span>Количество данных: {dataHome.length}</span>
-                {/* <Button onClick={() => exportDataToXslx(data)}>Export Contacts</Button> */}
             </Space>
             <Table dataSource={dataHome} columns={studentColumns} />;
-            {/* <Pie {...config} /> */}
-            {/* <h2>Диаграмма кол-ва пользователей по группам</h2> */}
-            {/* <Column {...config} />; */}
+            <h2>Таблица «Доли»</h2>
+            <Space>
+                <span>Количество данных: {dataHome.length}</span>
+            </Space>
+            <Table dataSource={dataHome} columns={dolColumns} />;
         </>
     );
 }

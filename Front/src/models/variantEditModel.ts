@@ -11,7 +11,7 @@ export default () => {
 
 
     const handleStudentEditStart = (id: number) => {
-        request(`/api/Calculator/${id}`).then((data: any) => {
+        request(`/api/Home/${id}`).then((data: any) => {
             form.setFieldsValue(data);
             console.log(data)
             setIsModalEditOpen(true);
@@ -21,7 +21,7 @@ export default () => {
     }
 
     const handleStudentEdit = (values: Variant) => {
-        request(`/api/Calculator`, { method: 'PATCH', data: values }).then((newRow: Variant) => {
+        request(`/api/Home`, { method: 'PATCH', data: values }).then((newRow: Variant) => {
             loadVariants();
         }).catch((resp: any) => {
             message.error(ErrorHandler(resp.response.status))

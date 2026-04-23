@@ -63,6 +63,48 @@
   },
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "Patch",
+    "RelativePath": "api/Home",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "ProjPractASP.Model.VariantEditDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "Get",
+    "RelativePath": "api/Home/{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ProjPractASP.Data.Variant",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "PutCompany",
     "RelativePath": "api/Home/CompanyAdd",
     "HttpMethod": "PUT",

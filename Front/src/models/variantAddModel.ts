@@ -17,7 +17,8 @@ export default () => {
 
 
     const handleVariantAdd = (values: Variant) => {
-        request('/api/Calculator/', { method: 'PUT', data: values }).then((newRow: Variant) => {
+        request('/api/Home/', { method: 'PUT', data: values }).then((newRow: Variant) => {
+            console.log(newRow);
             setData([newRow, ...data])
         }).catch((resp: any) => {
             message.error(ErrorHandler(resp.response.status))

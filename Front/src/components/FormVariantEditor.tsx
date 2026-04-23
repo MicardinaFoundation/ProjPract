@@ -1,5 +1,5 @@
 import { useModel } from "@umijs/max";
-import { Button, Form, Input, Select } from "antd";
+import { Button, DatePicker, Form, Input, Select } from "antd";
 
 export default function (props: any) {
   const { options, setOptions } = useModel('variantCathModel');
@@ -7,62 +7,59 @@ export default function (props: any) {
   return (
     <>
       <Form.Item
-        label="Фамилия"
-        name="namsName"
-        rules={[{ required: true, message: "Введите ваше namsName" }]}
+        label="Филиал-код"
+        name="companyCode"
+        rules={[{ required: true, message: "Введите ваше companyCode" }]}
       >
-        <Input placeholder="Введите namsName" />
+        <Input placeholder="Введите companyCode" type={"number"} />
       </Form.Item>
 
       <Form.Item
-        label="Имя"
-        name="name"
-        rules={[{ required: true, message: "Введите ваше name" }]}
+        label="Код клиента"
+        name="clientCompanyCode"
+        rules={[{ required: true, message: "Введите ваше clientCompanyCode" }]}
       >
-        <Input placeholder="Введите name" />
-      </Form.Item>
-
-      <Form.Item
-        label="Номер"
-        name="numb"
-        rules={[{ required: true, message: "Введите ваше numb" }]}
-      >
-        <Input placeholder="Введите numb" type={"number"} />
+        <Input placeholder="Введите clientCompanyCode" type={"number"} />
       </Form.Item>
       <Form.Item
-        label="description"
-        name="description"
-        rules={[{ required: false, message: "Введите description" }]}
+        label="Условие платежа"
+        name="termsOfPayment"
+        rules={[{ required: false, message: "Введите termsOfPayment" }]}
       >
-        <Input placeholder="Введите description" />
+        <Input placeholder="Введите description" type={"number"} />
       </Form.Item>
-
+      <Form.Item
+        label="Сумма документа"
+        name="paymentCoust"
+        rules={[{ required: false, message: "Введите paymentCoust" }]}
+      >
+        <Input placeholder="Введите paymentCoust" type={"number"} />
+      </Form.Item>
       {/* <Form.Item
-                        label="Группа"
-                        name="groupId"
-                        rules={[{ required: true, message: "Введите ваше groupId" }]}
-                      >
-                        <Input placeholder="Введите groupId" type={"number"}/>
-                      </Form.Item> */}
-
+        label="Дата документа"
+        name="isDocumentPayment"
+        rules={[{ required: false, message: "Введите isDocumentPayment" }]}
+      >
+        <Input placeholder="Введите isDocumentPayment" type={"checkbox"} />
+      </Form.Item>
+      <Form.Item
+        label="Дата документа"
+        name="documentData"
+      >
+        <Input type={"date"}/>
+      </Form.Item> */}
+      {/* <Form.Item
+        label="Сумма документа"
+        name="paymentCoust"
+        rules={[{ required: false, message: "Введите paymentCoust" }]}
+      >
+        <DatePicker showTime />
+      </Form.Item> */}
       <Form.Item>
         <Button type="primary" htmlType="submit">
           Отправить
         </Button>
       </Form.Item>
-      <Form.Item name='groupId' label='groupId'>
-        <Select
-          placeholder='Choose'
-        >
-
-          {options.map((opt) => (
-            <Option key={opt.idChanged} value={opt.idChanged}>
-              {opt.cathegories}
-            </Option>
-          ))}
-        </Select>
-      </Form.Item>
-
     </>
   );
 }

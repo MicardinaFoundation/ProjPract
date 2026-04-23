@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("ProjPractASP")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+f44596ad70cf045a3749faad674dc5ee294d13d3")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+54fd91c1f323ce3684fd8a8fbf984e62cd3c5771")]
 [assembly: System.Reflection.AssemblyProductAttribute("ProjPractASP")]
 [assembly: System.Reflection.AssemblyTitleAttribute("ProjPractASP")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

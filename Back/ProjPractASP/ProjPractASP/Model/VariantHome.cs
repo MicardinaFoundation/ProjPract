@@ -118,5 +118,10 @@ namespace ProjPractASP.Model
         /// </summary>
         public double RemainingAmount { get; set; }
 
+        /// <summary>
+        /// Доля в %
+        /// </summary>
+        public string ShareValue { get; set; }
+
     }
 }

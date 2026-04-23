@@ -11,7 +11,7 @@ export default function (props: any) {
     return (
         <>
         <Modal
-          title="Edit students"
+          title="Редактировать данные"
           closable={{ 'aria-label': 'Custom Close Button' }}
           open={isModalEditOpen}
           onCancel={(handleEditCancel)}

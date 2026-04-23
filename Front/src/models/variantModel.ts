@@ -16,7 +16,7 @@ export default () => {
   function loadVariants() {
     request('/api/Home/GetHome').then((data: Variant[]) => {
       //lData = data;
-      //console.log(data);
+      console.log(data);
 
       setData(data);
       // lData = data;

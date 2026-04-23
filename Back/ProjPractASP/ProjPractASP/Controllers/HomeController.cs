@@ -185,7 +185,7 @@ namespace ProjPractASP.Controllers
                     }
 
                     var cName = _context.Company.FirstOrDefault(x => x.CompanyCode == payment.CompanyCode);
-
+                    //var shareVal = applied / 
                     // Добавляем результат в список
                     var lst = new VariantPayment
                     {
@@ -201,7 +201,6 @@ namespace ProjPractASP.Controllers
                         PaydayCount = daysToPayment,
                         CheckCoust = invoice.PaymentCoust,
                         PaymentCoust = payment.PaymentCoust,
-                        //PaymentToInvoiceAmount = remainingAmount == 0 ? payment.PaymentCoust : remainingAmount > 0 ? Math.Min(remainingAmount, payment.PaymentCoust) : payment.PaymentCoust + remainingAmount,
                         PaymentToInvoiceAmount = applied,
                         RemainingAmount = remainingAmount
                     };
@@ -210,7 +209,6 @@ namespace ProjPractASP.Controllers
                     // Обновляем оставшуюся сумму по счёту
                     //remainingAmount -= payment.PaymentCoust;
 
-                    //if (remainingAmount < 0) remainingAmount *=-1;
                     // Помечаем платёж как использованный
                     usedPayments.Add(payment);
                     resultList.Add(lst);
@@ -219,116 +217,7 @@ namespace ProjPractASP.Controllers
                     if (remainingAmount <= 0) break;
 
                 }
-                //foreach (var payment in sortedPayments)
-                //{
-                //    if (usedPayments.Contains(payment)) continue; // Пропускаем уже использованные платежи
-
-                //    //// Проверяем, относится ли платёж к данному счёту (по коду клиента и филиалу)
-                //    int daysToPayment;
-                //    //if (payment.ClientCode == invoice.ClientCode && payment.BranchCode == invoice.BranchCode)
-                //    var a = (invoice.DocumentData - payment.DocumentData).Days;
-                //    var b = (payment.DocumentData - invoice.DocumentData).Days;
-                //    //int daysToPayment = DateTime.Compare(invoice.DocumentData, payment.DocumentData);
-                //    // Рассчитываем количество дней до оплаты
-                //    if (a > b)
-                //    {
-                //        daysToPayment = (payment.DocumentData.Date - invoice.DocumentData.Date).Days;
-                //    }
-                //    else
-                //    {
-                //        daysToPayment = (invoice.DocumentData.Date - payment.DocumentData.Date).Days*-1;
-                //    }
-
-
-                //    // Определяем сумму платежа, которая относится к данному счёту
-                //    double paymentToInvoiceAmount;
-
-                //    if (b > 0)
-                //    {
-                //        if (billList.FindIndex(x => x == invoice) == 0)
-                //        {
-                //            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
-                //        }
-                //        else
-                //        {
-                //            paymentToInvoiceAmount = remainingAmount - Math.Min(remainingAmount, payment.PaymentCoust);
-                //        }
-                //        remainingAmount -= payment.PaymentCoust;
-                //    }
-                //    else
-                //    {
-                //        if (billList.FindIndex(x => x == invoice) == 0)
-                //        {
-                //            deposit = invoice.PaymentCoust;
-                            
-                //            paymentToInvoiceAmount = remainingAmount - payment.PaymentCoust;
-                //        }
-                //        else
-                //        {
-                //            if (deposit > 0)
-                //            {
-                //                paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
-                //            }
-                //            paymentToInvoiceAmount = remainingAmount + payment.PaymentCoust;
-                //        }
-                //        //if (remainingAmount > 0)
-                //        //{
-                //        //}
-                //        //else
-                //        //{
-                //        //    remainingAmount += payment.PaymentCoust;
-                //        //}
-                //        remainingAmount -= payment.PaymentCoust;
-                //    }
-
-                //    //if (paymentToInvoiceAmount < 0)
-                //    //{
-                //    //    paymentToInvoiceAmount += remainingAmount;
-                //    //}
-
-                //    var cName = _context.Company.FirstOrDefault(x => x.CompanyCode == payment.CompanyCode);
-                //    double pina;
-                //    if (remainingAmount < 0)
-                //    {
-                //        pina = 0;
-                //    }
-                //    else
-                //    {
-                //        pina = 0;
-                //    }
-
-                //    // Добавляем результат в список
-                //    results.Add(new VariantPayment
-                //    {
-                //        Id = payment.Id,
-                //        CompanyCode = payment.CompanyCode,
-                //        CompanyName = cName == null ? $"company:<NULL>\nCompanyCone: {payment.CompanyCode}" : cName.CompanyName,
-                //        ClientCompanyCode = payment.ClientCompanyCode,
-                //        DocumentCheckNum = invoice.DocumentCode,
-                //        DocumentCheckData = invoice.DocumentData,
-                //        TermsOfPayment = invoice.TermsOfPayment,
-                //        DocumentPaymentNum = payment.DocumentCode,
-                //        DocumentPaymentData = payment.DocumentData,
-                //        PaydayCount = daysToPayment,
-                //        CheckCoust = invoice.PaymentCoust,
-                //        PaymentCoust = payment.PaymentCoust,
-                //        PaymentToInvoiceAmount = remainingAmount == 0 ? payment.PaymentCoust : remainingAmount > 0 ? Math.Min(remainingAmount, payment.PaymentCoust) : payment.PaymentCoust + remainingAmount,
-                //        RemainingAmount = paymentToInvoiceAmount - pina
-                //    });
-
-                //    // Обновляем оставшуюся сумму по счёту
-                //    //remainingAmount -= payment.PaymentCoust;
-
-                //    //if (remainingAmount < 0) remainingAmount *=-1;
-                //    // Помечаем платёж как использованный
-                //    usedPayments.Add(payment);
-
-                //    // Если счёт полностью оплачен, прерываем цикл
-                //    if (remainingAmount <= 0) break;
-                //}
-
             }
-
             return results;
         }
 
@@ -341,11 +230,26 @@ namespace ProjPractASP.Controllers
             for (int i = 0; i < l.Count; i++)
             {
                 var c = PaymentsPerClients(l[i].ClientCompanyCode);
+                List<VariantPayment> b = new();
+                double sumPayment = 0;
                 for (int j = 0; j < c.Count; j++)
                 {
-                    a.Add(c[j]);
+                    b.Add(c[j]);
+                    sumPayment += c[j].PaymentToInvoiceAmount;
                 }
+
+                for (int j = 0; j < b.Count; j++)
+                {
+                    b[j].ShareValue = $"{Math.Round(b[j].PaymentToInvoiceAmount / sumPayment * 100)}%";
+                }
+
+                a.AddRange(b);
             }
+
+            //for (int i = 0; i < a.Count; i++)
+            //{
+            //    a[i].ShareValue
+            //}
             return a;
         }
 
@@ -364,13 +268,13 @@ namespace ProjPractASP.Controllers
             var variant = new Variant()
             {
                 //GroupId = cathegotysz == null ? model.GroupId : cathegotysz.IdChanged,
-                CompanyCode = cathegotysz == null ? model.CompanyCode : cathegotysz.CompanyCode,
+                CompanyCode = model.CompanyCode,
                 ClientCompanyCode = model.ClientCompanyCode,
                 DocumentCode = rnd.Next(10000000, 999999999),
                 IsDocumentPayment = model.IsDocumentPayment,
                 TermsOfPayment = model.TermsOfPayment,
                 PaymentCoust = model.PaymentCoust,
-                DocumentData = DateTime.Now
+                DocumentData = model.DocumentData
             };
             _context.Variants.Add(variant);
             _context.SaveChanges();
@@ -405,6 +309,59 @@ namespace ProjPractASP.Controllers
             return Ok();
         }
 
+        [HttpPut("DiplicateVariant{id}")]
+        public Variant Diplicate(int id)
+        {
 
+            var oldVariant = _context.Variants.FirstOrDefault(x => x.Id == id);
+            if (oldVariant == null) return null;
+            Random rnd = new Random();
+            var variant = new Variant()
+            {
+                CompanyCode = oldVariant.CompanyCode,
+                ClientCompanyCode = oldVariant.ClientCompanyCode,
+                DocumentCode = oldVariant.DocumentCode,
+                IsDocumentPayment = oldVariant.IsDocumentPayment,
+                TermsOfPayment = oldVariant.TermsOfPayment,
+                PaymentCoust = oldVariant.PaymentCoust,
+                DocumentData = oldVariant.DocumentData
+            };
+            _context.Variants.Add(variant);
+            _context.SaveChanges();
+            return variant;
+        }
+
+
+        [HttpGet("{id}")]
+        public Variant Get(int id)
+        {
+            var data = _context.Variants.FirstOrDefault(x => x.Id == id);
+
+            return data;
+        }
+
+        [HttpPatch]
+        public IActionResult Patch([FromBody] VariantEditDto model)
+        {
+            var variant = _context.Variants.FirstOrDefault(x => x.Id == model.Id);
+
+            if (variant == null)
+                return NotFound();
+
+            var cathegotysz = _context.Company.FirstOrDefault(x => x.CompanyCode == model.CompanyCode);
+
+            variant.CompanyCode = model.CompanyCode;
+            variant.ClientCompanyCode = model.ClientCompanyCode;
+            variant.DocumentCode = model.DocumentCode;
+            variant.IsDocumentPayment = model.IsDocumentPayment;
+            variant.TermsOfPayment = model.TermsOfPayment;
+            variant.PaymentCoust = model.PaymentCoust;
+            variant.DocumentData = model.DocumentData;
+
+            _context.Variants.Update(variant);
+            _context.SaveChanges();
+
+            return new JsonResult(variant);
+        }
     }
 }
