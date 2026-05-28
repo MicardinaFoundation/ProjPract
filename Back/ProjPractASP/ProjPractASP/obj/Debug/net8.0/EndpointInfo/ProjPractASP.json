@@ -91,7 +91,7 @@
         }
       }
     },
-    "/api/Home/CompanyDelete": {
+    "/api/Home/CompanyDelete{id}": {
       "delete": {
         "tags": [
           "Home"
@@ -99,7 +99,8 @@
         "parameters": [
           {
             "name": "id",
-            "in": "query",
+            "in": "path",
+            "required": true,
             "schema": {
               "type": "integer",
               "format": "int32"
@@ -109,6 +110,117 @@
         "responses": {
           "200": {
             "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Home/CompanyLoad{id}": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyVariant"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyVariant"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyVariant"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Home/CompanyEdit": {
+      "patch": {
+        "tags": [
+          "Home"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanyEditDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanyEditDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CompanyEditDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Home/DiplicateCompany{id}": {
+      "put": {
+        "tags": [
+          "Home"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyVariant"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyVariant"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CompanyVariant"
+                }
+              }
+            }
           }
         }
       }
@@ -284,6 +396,47 @@
         }
       }
     },
+    "/api/Home/UploadFromXlsxFile": {
+      "post": {
+        "tags": [
+          "Home"
+        ],
+        "parameters": [
+          {
+            "name": "clear",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                }
+              },
+              "encoding": {
+                "file": {
+                  "style": "form"
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
     "/api/Home/GetPayment": {
       "get": {
         "tags": [
@@ -315,6 +468,96 @@
                   "items": {
                     "$ref": "#/components/schemas/VariantPayment"
                   }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Home/DebtorsOverpayment": {
+      "get": {
+        "tags": [
+          "Home"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantPayment"
+                  }
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantPayment"
+                  }
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/VariantPayment"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/Home/ClearVariants": {
+      "delete": {
+        "tags": [
+          "Home"
+        ],
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Home/DiplicateVariant{id}": {
+      "put": {
+        "tags": [
+          "Home"
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/Variant"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Variant"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Variant"
                 }
               }
             }
@@ -409,7 +652,25 @@
         "properties": {
           "companyCode": {
             "type": "integer",
+            "format": "int64"
+          },
+          "companyName": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "CompanyEditDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
             "format": "int32"
+          },
+          "companyCode": {
+            "type": "integer",
+            "format": "int64"
           },
           "companyName": {
             "type": "string",
@@ -427,7 +688,7 @@
           },
           "companyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "companyName": {
             "type": "string",
@@ -445,15 +706,15 @@
           },
           "companyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "clientCompanyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentData": {
             "type": "string",
@@ -464,7 +725,7 @@
           },
           "termsOfPayment": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "paymentCoust": {
             "type": "number",
@@ -478,22 +739,22 @@
         "properties": {
           "companyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "clientCompanyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "isDocumentPayment": {
             "type": "boolean"
           },
           "termsOfPayment": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentData": {
             "type": "string",
@@ -515,15 +776,15 @@
           },
           "companyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "clientCompanyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "isDocumentPayment": {
             "type": "boolean"
@@ -534,7 +795,7 @@
           },
           "termsOfPayment": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "paymentCoust": {
             "type": "number",
@@ -552,7 +813,7 @@
           },
           "companyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "companyName": {
             "type": "string",
@@ -560,11 +821,11 @@
           },
           "clientCompanyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentData": {
             "type": "string",
@@ -576,7 +837,7 @@
           },
           "termsOfPayment": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "paymentCoust": {
             "type": "number",
@@ -594,7 +855,7 @@
           },
           "companyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "companyName": {
             "type": "string",
@@ -602,11 +863,11 @@
           },
           "clientCompanyCode": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentCheckNum": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentCheckData": {
             "type": "string",
@@ -614,11 +875,11 @@
           },
           "termsOfPayment": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentPaymentNum": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "documentPaymentData": {
             "type": "string",
@@ -626,7 +887,7 @@
           },
           "paydayCount": {
             "type": "integer",
-            "format": "int32"
+            "format": "int64"
           },
           "checkCoust": {
             "type": "number",
@@ -645,6 +906,10 @@
             "format": "double"
           },
           "shareValue": {
+            "type": "string",
+            "nullable": true
+          },
+          "descriptionDebt": {
             "type": "string",
             "nullable": true
           }

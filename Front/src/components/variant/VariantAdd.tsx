@@ -1,4 +1,4 @@
-import { Checkbox, Form, Input, Modal, Select } from "antd";
+import { Checkbox, Form, Input, Modal, Select, Switch } from "antd";
 import FormVariantEditor from "../FormVariantEditor";
 import { useModel } from "@umijs/max";
 
@@ -26,10 +26,11 @@ export default function (props: any) {
                 >
                     <FormVariantEditor />
                     <Form.Item
-                        label="Счёт/Платёж (On/Off)"
-                        name="isDocumentPayment"
+                        label="Вид платежа"
+                        name="IsDocumentPayment"
                     >
-                        <Checkbox>Checkbox</Checkbox>
+                        <Switch checkedChildren="Счёт" unCheckedChildren="Платёж"/>
+                        {/* <Checkbox>Checkbox</Checkbox> */}
                     </Form.Item>
                     <Form.Item
                         label="Дата документа"

@@ -10,7 +10,7 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Код компании
         /// </summary>
-        public int CompanyCode { get; set; }
+        public long CompanyCode { get; set; }
         /// <summary>
         /// Название компании
         /// </summary>
@@ -20,11 +20,11 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Код клиента
         /// </summary>
-        public int ClientCompanyCode { get; set; }
+        public long ClientCompanyCode { get; set; }
         /// <summary>
         /// Код документа
         /// </summary>
-        public int DocumentCode { get; set; }
+        public long DocumentCode { get; set; }
 
         /// <summary>
         /// Дата публикации документа
@@ -39,7 +39,7 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Условие платежа
         /// </summary>
-        public int TermsOfPayment { get; set; }
+        public long TermsOfPayment { get; set; }
 
         /// <summary>
         /// Сумма платежа
@@ -55,7 +55,7 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Код компании
         /// </summary>
-        public int CompanyCode { get; set; }
+        public long CompanyCode { get; set; }
         /// <summary>
         /// Название компании
         /// </summary>
@@ -65,11 +65,11 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Код клиента
         /// </summary>
-        public int ClientCompanyCode { get; set; }
+        public long ClientCompanyCode { get; set; }
         /// <summary>
         /// Номер док. счёта
         /// </summary>
-        public int DocumentCheckNum { get; set; }
+        public long DocumentCheckNum { get; set; }
 
         /// <summary>
         /// Дата док. счёта
@@ -80,12 +80,12 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Условие платежа
         /// </summary>
-        public int TermsOfPayment { get; set; }
+        public long TermsOfPayment { get; set; }
 
         /// <summary>
         /// Номер док. платежа
         /// </summary>
-        public int DocumentPaymentNum { get; set; }
+        public long DocumentPaymentNum { get; set; }
 
         /// <summary>
         /// Дата док. платежа
@@ -95,7 +95,7 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Кол-во дней до оплаты
         /// </summary>
-        public int PaydayCount { get; set; }
+        public long PaydayCount { get; set; }
 
 
 
@@ -123,5 +123,39 @@ namespace ProjPractASP.Model
         /// </summary>
         public string ShareValue { get; set; }
 
+        public string DescriptionDebt { get; set; }
+
     }
+    public class VariantOverpaymentDebtors
+    {
+        [Key]
+        public int Id { get; set; }
+
+        /// <summary>
+        /// Код компании
+        /// </summary>
+        public int CompanyCode { get; set; }
+
+
+        /// <summary>
+        /// Код клиента
+        /// </summary>
+        public int ClientCompanyCode { get; set; }
+
+        /// <summary>
+        /// Условие платежа
+        /// </summary>
+        public int TermsOfPayment { get; set; }
+
+        /// <summary>
+        /// Кол-во дней до оплаты
+        /// </summary>
+        public int PaydayCount { get; set; }
+
+        /// <summary>
+        /// Остаток
+        /// </summary>
+        public double RemainingAmount { get; set; }
+    }
+
 }

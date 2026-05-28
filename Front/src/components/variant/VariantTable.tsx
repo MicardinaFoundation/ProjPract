@@ -5,8 +5,8 @@ import { Column, Pie } from "@ant-design/charts";
 import * as XLSX from 'xlsx';
 
 export default function (props: any) {
-    const { data, setData, loadVariants } = useModel('variantModel');
-    const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, handleCreateCancel } = useModel('variantAddModel');
+    const { data, setData, loadVariants, file, setFile} = useModel('variantModel');
+    const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, setIsModalUploadOpen, setIsModalExportOpen } = useModel('variantAddModel');
     const { options, setOptions } = useModel('variantCathModel');
 
 
@@ -91,6 +91,14 @@ export default function (props: any) {
             message.error(ErrorHandler(resp.response.status) + `. /api/Calculator/DiplicateVariant${id}`)
         })
     }
+    const handleClear = () => {
+        request(`/api/Home/ClearVariants`, { method: 'DELETE'}).then((data: any) => {
+            loadVariants();
+            console.log(data)
+        }).catch((resp: any) => {
+            message.error(ErrorHandler(resp.response.status) + `. /api/Home/ClearVariants`)
+        })
+    }
 
 
     const handleStudentRemove = (id: number) => {
@@ -107,11 +115,63 @@ export default function (props: any) {
         setData(data.filter(x => x.id != id))
     }
 
+
+
+
+
+    
+    //const [uploadStatus, setUploadStatus] = useState('');
+
+
+    // const handleUpload = async () => {
+    //     if (!file) {
+    //         setUploadStatus('Выберите файл');
+    //         return;
+    //     }
+
+    //     const formData = new FormData();
+    //     formData.append('file', file);
+
+    //     try {
+    //         const response = await fetch('http://localhost:5000/api/ExcelUpload/upload', {
+    //             method: 'POST',
+    //             body: formData
+    //         });
+
+    //         const result = await response.json();
+
+    //         if (response.ok) {
+    //             setUploadStatus(`Успешно: ${result.FileName} (${result.FileSize} байт)`);
+    //         } else {
+    //             setUploadStatus(`Ошибка: ${result.Message || 'Неизвестная ошибка'}`);
+    //         }
+    //     } catch (error) {
+    //         setUploadStatus(`Ошибка сети: ${error.message}`);
+    //     }
+    // };
+
+
+    
+
+
+
+
     return (
         <>
             <Space>
-                <Button onClick={() => setIsModalCreateOpen(true)}>Add Student</Button>
+                <Button onClick={() => setIsModalCreateOpen(true)}>Добавить данные</Button>
                 <span>Количество данных: {data.length}</span>
+                <Button onClick={() => setIsModalUploadOpen(true)}>Импорт данных</Button>
+                <Button onClick={() => setIsModalExportOpen(true)}>Экспорт данных</Button>
+                                <Popconfirm
+                    title="Clear this data?"
+                    okText="Yes"
+                    onConfirm={() => handleClear()}
+                    cancelText="No"
+                >
+                    <Button>Clear data</Button>
+                </Popconfirm>
+
             </Space>
 
             <Table dataSource={convData} columns={studentColumns} />;

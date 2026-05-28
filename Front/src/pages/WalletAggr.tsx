@@ -9,12 +9,13 @@ import VariantSearchForm from '@/components/variant/VariantSearchForm';
 import VariantTableSearch from '@/components/variant/VariantTableSearch';
 
 const DocsPage = () => {
-  const { data, setData, loadVariants, loadPaymentToInvoiceVariants } = useModel('variantModel');
+  const { data, setData, loadVariants, loadPaymentToInvoiceVariants, loadPaymentDebtors } = useModel('variantModel');
   const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, handleCreateCancel } = useModel('variantAddModel');
   const { refresh } = useModel('@@initialState');
 
   useEffect(() => {
     loadPaymentToInvoiceVariants();
+    loadPaymentDebtors();
   }, [])
 
   const access = useAccess();

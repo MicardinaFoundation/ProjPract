@@ -5,7 +5,7 @@
         /// <summary>
         /// Код компании
         /// </summary>
-        public int CompanyCode { get; set; }
+        public long CompanyCode { get; set; }
         /// <summary>
         /// Название компании
         /// </summary>
@@ -13,4 +13,20 @@
 
 
     }
+
+    public class CompanyEditDto
+    {
+        public int Id { get; set; }
+        /// <summary>
+        /// Код компании
+        /// </summary>
+        public long CompanyCode { get; set; }
+        /// <summary>
+        /// Название компании
+        /// </summary>
+        public string CompanyName { get; set; }
+
+
+    }
+
 }

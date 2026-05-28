@@ -273,3 +273,11 @@ E:\ProjPract\Back\ProjPractASP\ProjPractASP\obj\Debug\net8.0\refint\ProjPractASP
 E:\ProjPract\Back\ProjPractASP\ProjPractASP\obj\Debug\net8.0\ProjPractASP.pdb
 E:\ProjPract\Back\ProjPractASP\ProjPractASP\obj\Debug\net8.0\ProjPractASP.genruntimeconfig.cache
 E:\ProjPract\Back\ProjPractASP\ProjPractASP\obj\Debug\net8.0\ref\ProjPractASP.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\EPPlus.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\EPPlus.Interfaces.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\Microsoft.Extensions.Configuration.FileExtensions.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\Microsoft.Extensions.Configuration.Json.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\Microsoft.IO.RecyclableMemoryStream.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\System.Security.Cryptography.Pkcs.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\System.Security.Cryptography.Xml.dll
+E:\ProjPract\Back\ProjPractASP\ProjPractASP\bin\Debug\net8.0\runtimes\win\lib\net8.0\System.Security.Cryptography.Pkcs.dll

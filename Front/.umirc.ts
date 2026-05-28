@@ -5,6 +5,7 @@ export default defineConfig({
     { path: "/", component: "index" },
     { path: "/join", component: "join" },
     { path: "/WalletAggr", component: "WalletAggr" },
+    { path: "/CompanyManager", component: "companyManager" },
   ],
   access: {},
   request: {},

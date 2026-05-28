@@ -105,6 +105,16 @@
   },
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "ClearVariants",
+    "RelativePath": "api/Home/ClearVariants",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "PutCompany",
     "RelativePath": "api/Home/CompanyAdd",
     "HttpMethod": "PUT",
@@ -132,7 +142,7 @@
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "DeleteListCathegories",
-    "RelativePath": "api/Home/CompanyDelete",
+    "RelativePath": "api/Home/CompanyDelete{id}",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
@@ -140,10 +150,52 @@
       {
         "Name": "id",
         "Type": "System.Int32",
-        "IsRequired": false
+        "IsRequired": true
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "Patch",
+    "RelativePath": "api/Home/CompanyEdit",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "ProjPractASP.Model.CompanyEditDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "GetCompany",
+    "RelativePath": "api/Home/CompanyLoad{id}",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ProjPractASP.Data.CompanyVariant",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
@@ -156,6 +208,78 @@
     "ReturnTypes": [
       {
         "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Data.CompanyVariant, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "GetDebtorsOverpayment",
+    "RelativePath": "api/Home/DebtorsOverpayment",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.VariantPayment, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "DiplicateCompany",
+    "RelativePath": "api/Home/DiplicateCompany{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ProjPractASP.Data.CompanyVariant",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "Diplicate",
+    "RelativePath": "api/Home/DiplicateVariant{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ProjPractASP.Data.Variant",
         "MediaTypes": [
           "text/plain",
           "application/json",
@@ -204,6 +328,27 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "UploadExcelFile",
+    "RelativePath": "api/Home/UploadFromXlsxFile",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "clear",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "ProjPractASP.Controllers.WeatherForecastController",

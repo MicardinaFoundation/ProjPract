@@ -7,16 +7,16 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Код компании
         /// </summary>
-        public int CompanyCode { get; set; }
+        public long CompanyCode { get; set; }
 
         /// <summary>
         /// Код клиента
         /// </summary>
-        public int ClientCompanyCode { get; set; }
+        public long ClientCompanyCode { get; set; }
         /// <summary>
         /// Код документа
         /// </summary>
-        public int DocumentCode { get; set; }
+        public long DocumentCode { get; set; }
         /// <summary>
         /// Вид документа:
         /// Если true - Счёт;
@@ -27,7 +27,7 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Условие платежа
         /// </summary>
-        public int TermsOfPayment { get; set; }
+        public long TermsOfPayment { get; set; }
 
         /// <summary>
         /// Дата публикации документа
@@ -48,16 +48,16 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Код компании
         /// </summary>
-        public int CompanyCode { get; set; }
+        public long CompanyCode { get; set; }
 
         /// <summary>
         /// Код клиента
         /// </summary>
-        public int ClientCompanyCode { get; set; }
+        public long ClientCompanyCode { get; set; }
         /// <summary>
         /// Код документа
         /// </summary>
-        public int DocumentCode { get; set; }
+        public long DocumentCode { get; set; }
         /// <summary>
         /// Вид документа:
         /// Если true - Счёт;
@@ -74,7 +74,7 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Условие платежа
         /// </summary>
-        public int TermsOfPayment { get; set; }
+        public long TermsOfPayment { get; set; }
 
         /// <summary>
         /// Сумма платежа

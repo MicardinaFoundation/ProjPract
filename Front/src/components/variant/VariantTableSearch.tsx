@@ -5,7 +5,7 @@ import { Column, Pie } from "@ant-design/charts";
 import * as XLSX from 'xlsx';
 
 export default function (props: any) {
-    const { data, setData, dataHome, loadVariants } = useModel('variantModel');
+    const { data, setData, dataHome, dataHomeDebt, loadVariants } = useModel('variantModel');
     const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, handleCreateCancel } = useModel('variantAddModel');
     const { options, setOptions } = useModel('variantCathModel');
 
@@ -110,6 +110,40 @@ export default function (props: any) {
             key: 'shareValue',
         },
     ]
+    const othColumns: TableProps<any>['columns'] = [
+        {
+            title: 'Филиал-код',
+            dataIndex: 'companyCode',
+            key: 'companyCode',
+        },
+        {
+            title: 'Код клиента',
+            dataIndex: 'clientCompanyCode',
+            key: 'clientCompanyCode',
+        },
+        // {
+        //     title: 'Условие платежа',
+        //     dataIndex: 'termsOfPayment',
+        //     key: 'termsOfPayment',
+        // },
+        // {
+        //     title: 'Кол-во дней до оплаты',
+        //     dataIndex: 'paydayCount',
+        //     key: 'paydayCount',
+        // },
+        {
+            title: 'Доплата/Переплата',
+            dataIndex: 'descriptionDebt',
+            key: 'descriptionDebt',
+            width: 250,
+        },
+        {
+            title: 'Сумма',
+            dataIndex: 'remainingAmount',
+            key: 'remainingAmount',
+        },
+
+    ]
 
 
     return (
@@ -124,6 +158,12 @@ export default function (props: any) {
                 <span>Количество данных: {dataHome.length}</span>
             </Space>
             <Table dataSource={dataHome} columns={dolColumns} />;
+            <h2>Таблица «Доплата/Переплата»</h2>
+            <Space>
+                <span>Количество данных: {dataHomeDebt.length}</span>
+            </Space>
+            <Table dataSource={dataHomeDebt} columns={othColumns} />;
+
         </>
     );
 }

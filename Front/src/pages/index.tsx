@@ -6,6 +6,8 @@ import VariantAdd from '@/components/variant/VariantAdd';
 import VariantEdit from '@/components/variant/VariantEdit';
 import VariantTable from '@/components/variant/VariantTable';
 import VariantSearchForm from '@/components/variant/VariantSearchForm';
+import VariantImport from '@/components/variant/VariantImport';
+import VariantExport from '@/components/variant/VariantExport';
 
 const DocsPage = () => {
   const { data, setData, loadVariants } = useModel('variantModel');
@@ -23,11 +25,13 @@ const DocsPage = () => {
   };
   return (
     <div>
-        <VariantSearchForm />
+        {/* <VariantSearchForm /> */}
         <VariantTable />
   
         <VariantEdit />
         <VariantAdd />
+        <VariantImport />
+        <VariantExport />
       {/* <Access accessible={!access.isAuth}>
         <Space>
           <span>User is not authorization</span>

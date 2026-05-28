@@ -14,6 +14,10 @@ const items = [
     key: 'WalletAggr',
     label: <Link to="/WalletAggr">Поиск платежей</Link>
   },
+  {
+    key: 'CompanyManager',
+    label: <Link to="/CompanyManager">Менеджер компаний</Link>
+  },
   // {
   //   key: 'join',
   //   label: <Link to="/join">Войти</Link>

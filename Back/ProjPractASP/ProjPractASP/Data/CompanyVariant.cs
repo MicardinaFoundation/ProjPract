@@ -10,7 +10,7 @@ namespace ProjPractASP.Data
         /// <summary>
         /// Код компании
         /// </summary>
-        public int CompanyCode { get; set; }
+        public long CompanyCode { get; set; }
         /// <summary>
         /// Название компании
         /// </summary>
