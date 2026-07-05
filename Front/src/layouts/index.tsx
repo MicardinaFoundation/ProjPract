@@ -1,8 +1,11 @@
 import { Link, Outlet } from 'umi';
-//import styles from '../index.less';
-import { Breadcrumb, Layout, Menu, theme } from 'antd';
+import './index.css';
+import { Breadcrumb, Button, ConfigProvider, Layout, Menu, Space, theme } from 'antd';
 import JoinLogicButton from '@/components/JoinLogicButton';
-
+import { useState } from 'react';
+import { lightTheme } from './lightTheme';
+import { darkTheme } from './darkTheme';
+import { MoonOutlined, SunOutlined, UserOutlined } from '@ant-design/icons';
 const { Header, Content, Footer } = Layout;
 
 const items = [
@@ -26,54 +29,58 @@ const items = [
 
 
 export default function LayoutPage() {
-  return (
 
-    <Layout>
-      <Header style={{ display: 'flex', alignItems: 'center' }}>
-        <div className="demo-logo" />
-        <Menu
-          theme="dark"
-          mode="horizontal"
-          defaultSelectedKeys={['2']}
-          items={items}
-          style={{ flex: 1, minWidth: 0 }}
-        />
-        <JoinLogicButton/>
-      </Header>
-      <Content style={{ padding: '0 48px' }}>
-        <Breadcrumb
-          style={{ margin: '16px 0' }}
+  // // Хук для получения темного и светлого алгоритмов
+  // const { defaultAlgorithm, darkAlgorithm } = theme;
+
+  // Состояние для переключения темы
+  const [isDarkMode, setIsDark] = useState(false);
+
+  const currentTheme = isDarkMode ? darkTheme : lightTheme;
+  return (
+    <ConfigProvider theme={{ ...currentTheme, cssVar: true }}>
+      <Layout style={{minHeight: '100vh'}}>
+        <Header style={{ display: 'flex', alignItems: 'center' }}>
+          <div className="demo-logo" />
+          <Menu
+            theme="dark"
+            mode="horizontal"
+            defaultSelectedKeys={['2']}
+            items={items}
+            style={{ flex: 1, minWidth: 0 }}
+          />
+          <Space>
+
+            <Button 
+              onClick={() => setIsDark(!isDarkMode)}
+              type="default"
+              title= {`Переключить на ${isDarkMode ? "светлую" : "темную"} тему`}
+            >
+              {isDarkMode ? <SunOutlined /> : <MoonOutlined />}
+            </Button>
+            <JoinLogicButton />
+          </Space>
+        </Header>
+        <Content style={{ padding: '0 48px' }}>
+          <Breadcrumb
+            style={{ margin: '16px 0' }}
           // items={[{ title: 'Home' }, { title: 'List' }, { title: 'App' }]}
-        />
-        <div
+          />
+          <div
           // style={{
           //   background: colorBgContainer,
           //   minHeight: 280,
           //   padding: 24,
           //   borderRadius: borderRadiusLG,
           // }}
-        >
-          <Outlet />
-        </div>
-      </Content>
-      <Footer style={{ textAlign: 'center' }}>
-        Ant Design ©2025 - {new Date().getFullYear()} Created by Ant UED
-      </Footer>
-    </Layout>
-
-    // <div className={styles.navs}>
-    //   <ul>
-    //     <li>
-    //       
-    //     </li>
-    //     <li>
-    //       
-    //     </li>
-    //     <li>
-    //       <a href="https://github.com/umijs/umi">Github</a>
-    //     </li>
-    //   </ul>
-    //   <Outlet />
-    // </div>
+          >
+            <Outlet />
+          </div>
+        </Content>
+        <Footer style={{ textAlign: 'center' }}>
+          Ant Design ©2025 - {new Date().getFullYear()} Created by Ant UED
+        </Footer>
+      </Layout>
+    </ConfigProvider>
   );
 }

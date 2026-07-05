@@ -1,11 +1,27 @@
 import { defineConfig } from "umi";
 
 export default defineConfig({
+  esbuildMinifyIIFE: true,
+  // layout: {
+  //       title: 'Project: Nektarynki Tesco', 
+  //         },
   routes: [
-    { path: "/", component: "index" },
-    { path: "/join", component: "join" },
-    { path: "/WalletAggr", component: "WalletAggr" },
-    { path: "/CompanyManager", component: "companyManager" },
+    {
+      path: '/',
+      wrappers: ['@/components/ProtectedRouteSect'],
+      routes: [
+        { path: "/", component: "index" },
+        { path: "/join", component: "join" },
+        { path: "/WalletAggr", component: "WalletAggr" },
+        { path: "/CompanyManager", component: "companyManager" },
+
+      ]
+    },
+    { path: "/join", component: "@/pages/Special/Login/LoginPage", layout: false, title: 'Вход' },
+    // { path: "/home", component: "@/pages/HomePage/homePage", title: 'Главная страница' },
+    { path: "/*", component: "@/pages/Special/404", title: '404 :с' }
+
+
   ],
   access: {},
   request: {},

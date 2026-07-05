@@ -1,11 +1,12 @@
 import { request, useModel } from "@umijs/max";
-import { Button, message, Popconfirm, Space, Table, TableProps } from "antd";
+import { Button, ConfigProvider, message, Popconfirm, Space, Table, TableProps } from "antd";
 import ErrorHandler from "../ErrorHandler";
 import { Column, Pie } from "@ant-design/charts";
 import * as XLSX from 'xlsx';
+import { UserOutlined, FormOutlined, CopyOutlined, DeleteOutlined } from '@ant-design/icons';
 
 export default function (props: any) {
-    const { data, setData, loadVariants, file, setFile} = useModel('variantModel');
+    const { data, setData, loadVariants, file, setFile } = useModel('variantModel');
     const { isModalCreateOpen, setIsModalCreateOpen, handleVariantAdd, setIsModalUploadOpen, setIsModalExportOpen } = useModel('variantAddModel');
     const { options, setOptions } = useModel('variantCathModel');
 
@@ -69,15 +70,70 @@ export default function (props: any) {
             title: 'Действия',
             key: 'action',
             render: (_, record) => <Space>
-                <a onClick={() => handleStudentEditStart(record.id)}>Edit</a>
-                <a onClick={() => handleDiplicate(record.id)}>Diplicate</a>
+                <ConfigProvider
+                    theme={{
+                        components: {
+                            Button: {
+
+                                //обычное состояние
+                                // defaultBorderColor: '#19d800', 
+                                // //defaultBg: '#62ff4d', 
+                                // defaultColor: '#19d800', 
+
+                                //наведение
+                                defaultHoverBorderColor: '#19d800', 
+                                //defaultHoverBg: '#62ff4d',
+                                defaultHoverColor: '#19d800', 
+
+                                //актив
+                                defaultActiveColor: '#119200',
+                                defaultActiveBorderColor: '#119200',
+                                //defaultActiveBg: '#119200',
+
+                                //отключенный
+
+                            },
+                        },
+                    }}
+                >
+                    <Button title="Редактировать" onClick={() => handleStudentEditStart(record.id)} type="default"><FormOutlined /></Button>
+                </ConfigProvider>
+                                <ConfigProvider
+                    theme={{
+                        components: {
+                            Button: {
+
+                                //обычное состояние
+                                // defaultBorderColor: '#d8c200', 
+                                // //defaultBg: '#d8c200', 
+                                // defaultColor: '#d8c200', 
+
+                                //наведение
+                                defaultHoverBorderColor: '#cfbb00', 
+                                //defaultHoverBg: '#cfbb00',
+                                defaultHoverColor: '#cfbb00', 
+
+                                //актив
+                                defaultActiveColor: '#d8c200',
+                                defaultActiveBorderColor: '#d8c200',
+                                //defaultActiveBg: '#d8c200',
+
+                                //отключенный
+
+                            },
+                        },
+                    }}
+                >
+                    <Button title="Дублировать" onClick={() => handleDiplicate(record.id)} type="default"><CopyOutlined /></Button>
+                </ConfigProvider>
+
                 <Popconfirm
                     title="Delete this value?"
                     okText="Yes"
                     onConfirm={() => handleStudentRemove(record.id)}
                     cancelText="No"
                 >
-                    <a>Delete</a>
+                    <Button title="Удалить"><DeleteOutlined /></Button>
                 </Popconfirm>
             </Space>
         }
@@ -92,7 +148,7 @@ export default function (props: any) {
         })
     }
     const handleClear = () => {
-        request(`/api/Home/ClearVariants`, { method: 'DELETE'}).then((data: any) => {
+        request(`/api/Home/ClearVariants`, { method: 'DELETE' }).then((data: any) => {
             loadVariants();
             console.log(data)
         }).catch((resp: any) => {
@@ -119,7 +175,7 @@ export default function (props: any) {
 
 
 
-    
+
     //const [uploadStatus, setUploadStatus] = useState('');
 
 
@@ -151,7 +207,7 @@ export default function (props: any) {
     // };
 
 
-    
+
 
 
 
@@ -163,7 +219,7 @@ export default function (props: any) {
                 <span>Количество данных: {data.length}</span>
                 <Button onClick={() => setIsModalUploadOpen(true)}>Импорт данных</Button>
                 <Button onClick={() => setIsModalExportOpen(true)}>Экспорт данных</Button>
-                                <Popconfirm
+                <Popconfirm
                     title="Clear this data?"
                     okText="Yes"
                     onConfirm={() => handleClear()}
@@ -174,7 +230,7 @@ export default function (props: any) {
 
             </Space>
 
-            <Table dataSource={convData} columns={studentColumns} />;
+            <Table dataSource={convData} columns={studentColumns} style={{ minWidth: 1000 }} />;
         </>
     );
 }
