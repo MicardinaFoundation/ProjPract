@@ -13,7 +13,8 @@ export const darkTheme = {
         Layout: {
             headerBg: '#111111',
             headerColor: '#ffffff',
-            
+            siderBg: '#111111',
+            triggerColor: '#ffffff',
             //headerColor: '#141414',
         },
         Menu: {

@@ -23,7 +23,7 @@ namespace ProjPractASP.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("CompanyCode")
+                    b.Property<long>("CompanyCode")
                         .HasColumnType("INTEGER");
 
                     b.Property<string>("CompanyName")
@@ -35,19 +35,65 @@ namespace ProjPractASP.Migrations
                     b.ToTable("Company");
                 });
 
+            modelBuilder.Entity("ProjPractASP.Data.ShareValueVariant", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("CompanyCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("PaydayCount")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("ShareValue")
+                        .HasColumnType("REAL");
+
+                    b.Property<long>("TermsOfPayment")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ShareCompanyVariants");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Data.User", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Login")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Password")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("UName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Users");
+                });
+
             modelBuilder.Entity("ProjPractASP.Data.Variant", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("ClientCompanyCode")
+                    b.Property<long>("ClientCompanyCode")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("CompanyCode")
+                    b.Property<long>("CompanyCode")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("DocumentCode")
+                    b.Property<long>("DocumentCode")
                         .HasColumnType("INTEGER");
 
                     b.Property<DateTime>("DocumentData")
@@ -59,12 +105,211 @@ namespace ProjPractASP.Migrations
                     b.Property<double>("PaymentCoust")
                         .HasColumnType("REAL");
 
-                    b.Property<int>("TermsOfPayment")
+                    b.Property<long>("TermsOfPayment")
                         .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
                     b.ToTable("Variants");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.Contract", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ContractCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("ContractDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ExternalNumber")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("SuppilerCode")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Contracts");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.ContractTerms", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CombineContractCodeAndDate")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("ContractCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("OrderYearMonth")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PaymentDelayDays")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ContractTerms");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.ForecastShipment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ContractCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("ForecastShipmentAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ForecastShipmentDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ForecastYearMonth")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("OrderNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("SuppilerCode")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ForecastShipments");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.Order", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ContractCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("OrderAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("OrderNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("OrderYearMonth")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("SuppilerCode")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Orders");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.Shipment", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ContractCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("OrderNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("ShipmentAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("ShipmentDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("ShipmentDocNumber")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("SuppilerCode")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Shipments");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.ShipmentShare", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ShareMouth0")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ShareMouth1")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ShareMouth2")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("SuppilerCode")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ShipmentShares");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.Suppiler", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("SuppilerCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SuppilerName")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Suppilers");
+                });
+
+            modelBuilder.Entity("ProjPractASP.Model.ForecastModule.SuppilerDebt", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<long>("ContractCode")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<decimal>("DebtAmount")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DebtDate")
+                        .HasColumnType("TEXT");
+
+                    b.Property<long>("SuppilerCode")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("SuppilerDebts");
                 });
 #pragma warning restore 612, 618
         }

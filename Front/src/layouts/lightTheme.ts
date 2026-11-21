@@ -18,11 +18,13 @@ export const lightTheme = {
         Layout: {
             headerBg: '#ffffff',
             headerColor: '#111111',
-
+            siderBg: '#ffffff',
+            triggerColor: '#111111',
             //headerColor: '#141414',
         },
         Menu: {
-            darkItemBg: '#ffffff',
+            darkItemBg: '#dadada',
+            itemBg: '#fafafa',
             darkItemColor: '#111111',
             darkItemHoverColor: '#111111',
         }

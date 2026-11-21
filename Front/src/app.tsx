@@ -1,7 +1,7 @@
 import { request as req } from "@umijs/max"
 
 export async function getInitialState() {
-    const token = localStorage.getItem('token');
+    const token = localStorage.getItem('auth_token');
     if (!token) {
         return { currentUser: null };
     }
@@ -17,7 +17,7 @@ export const request = {
     },
     requestInterceptors: [
         (config: any) => {
-            const token = localStorage.getItem('token');
+            const token = localStorage.getItem('auth_token');
             const authHeaders = token && (config.url.substring(0, 5) == '/api/') ?
                 { Authorization: 'Bearer ' + token } :
                 {};

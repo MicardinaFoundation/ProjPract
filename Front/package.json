@@ -12,6 +12,7 @@
     "@ant-design/charts": "^2.6.7",
     "@umijs/max": "^4.6.44",
     "antd": "^6.3.5",
+    "react-draggable": "^4.7.0",
     "xlsx": "^0.18.5"
   },
   "devDependencies": {

@@ -31,6 +31,13 @@ export default () => {
     })
       .catch((resp: any) => {
         message.error(ErrorHandler(resp.response.status))
+        if(resp.response.status == 401 && localStorage.getItem("auth_token")){
+            localStorage.removeItem("auth_token");
+            localStorage.removeItem("userName");
+            localStorage.removeItem("TAD3E7S%vCgk");
+            location.reload();
+
+        }
       })
   }
   function loadPaymentToInvoiceVariants() {

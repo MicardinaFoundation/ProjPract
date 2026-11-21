@@ -75,6 +75,7 @@ namespace ProjPractASP.Model
         /// Дата док. счёта
         /// </summary>
         public DateTime DocumentCheckData { get; set; }
+        public string DocumentCheckDataStr { get; set; }
 
 
         /// <summary>
@@ -91,6 +92,7 @@ namespace ProjPractASP.Model
         /// Дата док. платежа
         /// </summary>
         public DateTime DocumentPaymentData { get; set; }
+        public string DocumentPaymentDataStr { get; set; }
 
         /// <summary>
         /// Кол-во дней до оплаты
@@ -121,7 +123,7 @@ namespace ProjPractASP.Model
         /// <summary>
         /// Доля в %
         /// </summary>
-        public string ShareValue { get; set; }
+        public double ShareValue { get; set; }
 
         public string DescriptionDebt { get; set; }
 
@@ -158,4 +160,30 @@ namespace ProjPractASP.Model
         public double RemainingAmount { get; set; }
     }
 
+    public class PaymentRun
+    {
+        public long CompanyCode;
+        /// <summary>
+        /// Счёт
+        /// </summary>
+        public decimal invoice;
+        /// <summary>
+        /// РАспределённый остаток
+        /// </summary>
+        public decimal invoiceAmount;
+        /// <summary>
+        /// Баланс
+        /// </summary>
+        public decimal balance;
+        public bool isPayment;
+
+    }
+
+    public class ExcelRevDateModel
+    {
+        public IFormFile file { get; set; }
+
+        public DateTime startDate { get; set; }
+        public DateTime endDate { get; set; }
+    }
 }

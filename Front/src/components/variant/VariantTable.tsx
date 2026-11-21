@@ -1,9 +1,14 @@
 import { request, useModel } from "@umijs/max";
-import { Button, ConfigProvider, message, Popconfirm, Space, Table, TableProps } from "antd";
+import { Button, ConfigProvider, FloatButton, message, Popconfirm, Space, Table, TableProps, Tooltip } from "antd";
 import ErrorHandler from "../ErrorHandler";
+//import Draggable from 'react-draggable';
 import { Column, Pie } from "@ant-design/charts";
 import * as XLSX from 'xlsx';
-import { UserOutlined, FormOutlined, CopyOutlined, DeleteOutlined } from '@ant-design/icons';
+import { UserOutlined, FormOutlined, CopyOutlined, DeleteOutlined, ClearOutlined, ExportOutlined, ImportOutlined, FileAddOutlined, SignatureOutlined } from '@ant-design/icons';
+import Draggable from 'react-draggable';
+import { useEffect, useState } from "react";
+
+
 
 export default function (props: any) {
     const { data, setData, loadVariants, file, setFile } = useModel('variantModel');
@@ -81,9 +86,9 @@ export default function (props: any) {
                                 // defaultColor: '#19d800', 
 
                                 //наведение
-                                defaultHoverBorderColor: '#19d800', 
+                                defaultHoverBorderColor: '#19d800',
                                 //defaultHoverBg: '#62ff4d',
-                                defaultHoverColor: '#19d800', 
+                                defaultHoverColor: '#19d800',
 
                                 //актив
                                 defaultActiveColor: '#119200',
@@ -98,7 +103,7 @@ export default function (props: any) {
                 >
                     <Button title="Редактировать" onClick={() => handleStudentEditStart(record.id)} type="default"><FormOutlined /></Button>
                 </ConfigProvider>
-                                <ConfigProvider
+                <ConfigProvider
                     theme={{
                         components: {
                             Button: {
@@ -109,9 +114,9 @@ export default function (props: any) {
                                 // defaultColor: '#d8c200', 
 
                                 //наведение
-                                defaultHoverBorderColor: '#cfbb00', 
+                                defaultHoverBorderColor: '#cfbb00',
                                 //defaultHoverBg: '#cfbb00',
-                                defaultHoverColor: '#cfbb00', 
+                                defaultHoverColor: '#cfbb00',
 
                                 //актив
                                 defaultActiveColor: '#d8c200',
@@ -128,10 +133,10 @@ export default function (props: any) {
                 </ConfigProvider>
 
                 <Popconfirm
-                    title="Delete this value?"
-                    okText="Yes"
+                    title="Удалить эту запись?"
+                    okText="Да"
                     onConfirm={() => handleStudentRemove(record.id)}
-                    cancelText="No"
+                    cancelText="Нет"
                 >
                     <Button title="Удалить"><DeleteOutlined /></Button>
                 </Popconfirm>
@@ -208,29 +213,168 @@ export default function (props: any) {
 
 
 
+    const [isFloatButtonOpen, setIsFloatButtonOpen] = useState(false);
 
+    useEffect(() => {
+        // Показываем tooltip автоматически после монтирования компонента
+        setIsFloatButtonOpen(true);
 
+        // Опционально: скрываем через 5 секунд, чтобы не мешать пользователю
+        const timer = setTimeout(() => {
+            setIsFloatButtonOpen(false);
+        }, 5000);
+
+        return () => clearTimeout(timer);
+    }, []);
 
 
     return (
         <>
             <Space>
-                <Button onClick={() => setIsModalCreateOpen(true)}>Добавить данные</Button>
-                <span>Количество данных: {data.length}</span>
-                <Button onClick={() => setIsModalUploadOpen(true)}>Импорт данных</Button>
-                <Button onClick={() => setIsModalExportOpen(true)}>Экспорт данных</Button>
-                <Popconfirm
-                    title="Clear this data?"
-                    okText="Yes"
-                    onConfirm={() => handleClear()}
-                    cancelText="No"
-                >
-                    <Button>Clear data</Button>
-                </Popconfirm>
-
+                <span>Количество данных: <b>{data.length}</b></span>
             </Space>
 
-            <Table dataSource={convData} columns={studentColumns} style={{ minWidth: 1000 }} />;
+            <Table dataSource={convData} columns={studentColumns} style={{ minWidth: 1000 }} />
+
+            <FloatButton.Group
+                trigger="click"
+                type="primary"
+                placement="left"
+                open={isFloatButtonOpen}
+                onOpenChange={(visible) => setIsFloatButtonOpen(visible)}
+                style={{ insetInlineEnd: 24 }}
+                icon={<SignatureOutlined />}
+            >
+                <ConfigProvider
+                    theme={{
+                        components: {
+                            Button: {
+
+                                //обычное состояние
+                                // defaultBorderColor: '#00e000', 
+                                // //defaultBg: '#00e000', 
+                                // defaultColor: '#00e000', 
+
+                                //наведение
+                                defaultHoverBorderColor: '#00e000',
+                                //defaultHoverBg: '#00e000',
+                                defaultHoverColor: '#00e000',
+
+                                //актив
+                                defaultActiveColor: '#00c200',
+                                defaultActiveBorderColor: '#00c200',
+                                //defaultActiveBg: '#00c200',
+
+                                //отключенный
+
+                            },
+                        },
+                    }}
+                >
+                    {/* <Button title="Импорт данных" onClick={() => setIsModalUploadOpen(true)}><ImportOutlined /></Button> */}
+                    <FloatButton tooltip="Добавить данные" onClick={() => setIsModalCreateOpen(true)} icon={<FileAddOutlined />} />
+                </ConfigProvider>
+
+                <ConfigProvider
+                    theme={{
+                        components: {
+                            Button: {
+
+                                //обычное состояние
+                                // defaultBorderColor: '#00e9f1', 
+                                // //defaultBg: '#00e9f1', 
+                                // defaultColor: '#00e9f1', 
+
+                                //наведение
+                                defaultHoverBorderColor: '#00e9f1',
+                                //defaultHoverBg: '#00e9f1',
+                                defaultHoverColor: '#00e9f1',
+
+                                //актив
+                                defaultActiveColor: '#00c2c9',
+                                defaultActiveBorderColor: '#00c2c9',
+                                //defaultActiveBg: '#00c2c9',
+
+                                //отключенный
+
+                            },
+                        },
+                    }}
+                >
+                    {/* <Button title="Импорт данных" onClick={() => setIsModalUploadOpen(true)}><ImportOutlined /></Button> */}
+                    <FloatButton tooltip="Импорт данных" onClick={() => setIsModalUploadOpen(true)} icon={<ImportOutlined />} />
+                </ConfigProvider>
+
+
+                <ConfigProvider
+                    theme={{
+                        components: {
+                            Button: {
+
+                                //обычное состояние
+                                // defaultBorderColor: '#f1b100', 
+                                // //defaultBg: '#f1b100', 
+                                // defaultColor: '#f1b100', 
+
+                                //наведение
+                                defaultHoverBorderColor: '#f1b100',
+                                //defaultHoverBg: '#f1b100',
+                                defaultHoverColor: '#f1b100',
+
+                                //актив
+                                defaultActiveColor: '#dfa300',
+                                defaultActiveBorderColor: '#dfa300',
+                                //defaultActiveBg: '#dfa300',
+
+                                //отключенный
+
+                            },
+                        },
+                    }}
+                >
+                    {/* <Button title="Экспорт данных" onClick={() => setIsModalExportOpen(true)}><ExportOutlined /></Button> */}
+                    <FloatButton tooltip="Экспорт данных" onClick={() => setIsModalExportOpen(true)} icon={<ExportOutlined />} />
+                </ConfigProvider>
+
+                <ConfigProvider
+                    theme={{
+                        components: {
+                            Button: {
+
+                                //обычное состояние
+                                // defaultBorderColor: '#f10000', 
+                                // //defaultBg: '#f10000', 
+                                // defaultColor: '#f10000', 
+
+                                //наведение
+                                defaultHoverBorderColor: '#f10000',
+                                //defaultHoverBg: '#f10000',
+                                defaultHoverColor: '#f10000',
+
+                                //актив
+                                defaultActiveColor: '#a50000',
+                                defaultActiveBorderColor: '#a50000',
+                                //defaultActiveBg: '#a50000',
+
+                                //отключенный
+
+                            },
+                        },
+                    }}
+                >
+                    <Popconfirm
+                        title="Будут удалены все данные в базе. Продолжить?"
+                        okText="Да"
+                        onConfirm={() => handleClear()}
+                        cancelText="Нет"
+                    >
+                        {/* <Button title="Очистить данные"><ClearOutlined /></Button> */}
+                        <FloatButton tooltip="Очистить данные" icon={<ClearOutlined />} />
+                    </Popconfirm>
+                </ConfigProvider>
+
+                {/* <FloatButton icon={<CommentOutlined />} /> */}
+            </FloatButton.Group>
         </>
     );
 }

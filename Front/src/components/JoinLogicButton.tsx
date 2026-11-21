@@ -7,19 +7,19 @@ export default function (props: any) {
       refresh();
   
     }, [])
-    if (localStorage.getItem("token")) {
+    if (localStorage.getItem("auth_token")) {
         const userName = localStorage.getItem("userName") != null ? localStorage.getItem("userName") : "Anon";
         const exitJoin = () => {
-            localStorage.removeItem("token");
+            localStorage.removeItem("auth_token");
             localStorage.removeItem("userName");
-            refresh();
+            localStorage.removeItem("TAD3E7S%vCgk");
+            location.reload();
         };
         
         return (
             <>
                 <span
-                style={{color: 'white'}}>
-
+                >
                     {userName} <a onClick={exitJoin}>Выйти</a>
                 </span>
             </>

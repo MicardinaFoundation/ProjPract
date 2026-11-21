@@ -10,6 +10,7 @@ import VariantTableSearch from '@/components/variant/VariantTableSearch';
 import CompanyVariantTable from '@/components/variant/company/CompanyVariantTable';
 import CompanyVariantAdd from '@/components/variant/company/CompanyVariantAdd';
 import CompanyVariantEdit from '@/components/variant/company/CompanyVariantEdit';
+import { Helmet } from 'umi';
 
 const DocsPage = () => {
   const { data, setData, loadVariants, loadPaymentToInvoiceVariants, loadPaymentDebtors, loadCategories } = useModel('variantModel');
@@ -27,11 +28,14 @@ const DocsPage = () => {
   };
   return (
     <div>
-      
-        <CompanyVariantTable />
+      <Helmet>
+        <title>Менеджер компаний</title>
+      </Helmet>
 
-        <CompanyVariantAdd />
-        <CompanyVariantEdit />
+      <CompanyVariantTable />
+
+      <CompanyVariantAdd />
+      <CompanyVariantEdit />
       {/* <Access accessible={!access.isAuth}>
         <Space>
           <span>User is not authorization</span>

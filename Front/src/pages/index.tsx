@@ -8,6 +8,7 @@ import VariantTable from '@/components/variant/VariantTable';
 import VariantSearchForm from '@/components/variant/VariantSearchForm';
 import VariantImport from '@/components/variant/VariantImport';
 import VariantExport from '@/components/variant/VariantExport';
+import { Helmet } from 'umi';
 
 const DocsPage = () => {
   const { data, setData, loadVariants } = useModel('variantModel');
@@ -25,13 +26,18 @@ const DocsPage = () => {
   };
   return (
     <div>
-        {/* <VariantSearchForm /> */}
-        <VariantTable />
-  
-        <VariantEdit />
-        <VariantAdd />
-        <VariantImport />
-        <VariantExport />
+      <Helmet>
+        <title>Полный список</title>
+      </Helmet>
+
+      {/* <VariantSearchForm /> */}
+      <VariantTable />
+
+      <VariantEdit />
+      <VariantAdd />
+      <VariantImport />
+      <VariantExport />
+
       {/* <Access accessible={!access.isAuth}>
         <Space>
           <span>User is not authorization</span>

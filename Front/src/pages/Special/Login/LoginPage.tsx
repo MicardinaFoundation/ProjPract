@@ -3,6 +3,7 @@ import { Form, Input, Button, Card, Typography, message } from 'antd';
 import { UserOutlined, LockOutlined, MailOutlined, UserAddOutlined } from '@ant-design/icons';
 import './LoginPage.css';
 import { request, Access, Navigate, useAccess, useModel, history } from "@umijs/max";
+import { Helmet } from 'umi';
 
 
 const { Title, Text, Link } = Typography;
@@ -13,8 +14,8 @@ export default function LoginPage() {
     const [loading, setLoading] = useState(false);
     const [isRegister, setIsRegister] = useState(false);
     const access = useAccess();
-      const { refresh } = useModel('@@initialState');
-    
+    const { refresh } = useModel('@@initialState');
+
     // const onFinishLogin = async (values) => {
     //     setLoading(true);
     //     try {
@@ -83,7 +84,7 @@ export default function LoginPage() {
             localStorage.setItem('auth_token', response.token);
             localStorage.setItem('TAD3E7S%vCgk', response.userIndex);
             localStorage.setItem('userName', response.uName);
-            history.push('/home');
+            history.push('/');
             //refresh();
             location.reload();
         }).catch((resp: any) => {
@@ -145,6 +146,10 @@ export default function LoginPage() {
 
     return (
         <div className="login-container">
+            <Helmet>
+                <title>Выручка от продаж - расчёт</title>
+            </Helmet>
+
             <div className="vista-container">
                 <div className="vista-bg-rays"></div>
                 <div className="vista-floor"></div>
@@ -292,8 +297,8 @@ export default function LoginPage() {
                     </div>
                 </Access>
                 <Access accessible={access.isAuth}>
-                    <p style={{textAlign: 'center', color: 'white', fontSize: 24}}>User is authorization</p>
-                    <Navigate to="/studentsList" />
+                    <p style={{ textAlign: 'center', color: 'white', fontSize: 24 }}>User is authorization</p>
+                    <Navigate to="/" />
                 </Access>
             </div>
         </div>

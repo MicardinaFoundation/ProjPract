@@ -1,6 +1,7 @@
 import { request, Access, Navigate, useAccess, useModel } from "@umijs/max";
 import { Button, Form, Input, message } from "antd";
 import { useEffect } from "react";
+import { Helmet } from 'umi';
 
 
 const DocsPage = () => {
@@ -98,7 +99,7 @@ const DocsPage = () => {
       </Access>
       <Access accessible={access.isAuth}>
         <p>User is authorization</p>
-        <Navigate to="/index" />
+        <Navigate to="/" />
       </Access>
     </>
   );

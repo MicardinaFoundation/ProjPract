@@ -1,12 +1,1 @@
-{
-  "Version": 1,
-  "Hash": "BvqnEFmcG2NRp3LYaCYkudLganhLnJ1+/qTwJohAANs=",
-  "Source": "ProjPractASP",
-  "BasePath": "_content/ProjPractASP",
-  "Mode": "Default",
-  "ManifestType": "Build",
-  "ReferencedProjectsConfiguration": [],
-  "DiscoveryPatterns": [],
-  "Assets": [],
-  "Endpoints": []
-}
+{"Version":1,"Hash":"6ElZX0OYQL4xQDU3nKoWU2aNSFP10Vc+xheircXH3aQ=","Source":"ProjPractASP","BasePath":"/","Mode":"Root","ManifestType":"Build","ReferencedProjectsConfiguration":[],"DiscoveryPatterns":[],"Assets":[],"Endpoints":[]}

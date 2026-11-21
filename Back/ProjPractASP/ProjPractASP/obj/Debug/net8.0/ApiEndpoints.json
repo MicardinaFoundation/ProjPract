@@ -1,5 +1,829 @@
 [
   {
+    "ContainingType": "CalculatorAPI.Controllers.AuthController",
+    "Method": "Index",
+    "RelativePath": "api/Auth",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "ProjPractASP.Model.Auth.AuthRequest",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "CalculatorAPI.Controllers.AuthController",
+    "Method": "RegisterUser",
+    "RelativePath": "api/Auth",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "model",
+        "Type": "ProjPractASP.Model.UserAddDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "AddActualShipment",
+    "RelativePath": "api/Forecast/ActualShipment",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Shipment",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "EditActualShipment",
+    "RelativePath": "api/Forecast/ActualShipment",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Shipment",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DeleteActualShipment",
+    "RelativePath": "api/Forecast/ActualShipment/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DuplicateActualShipment",
+    "RelativePath": "api/Forecast/ActualShipment/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetActualShipments",
+    "RelativePath": "api/Forecast/ActualShipments",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.Shipment, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "CalculateActual",
+    "RelativePath": "api/Forecast/CalculateActual",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ForecastRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.ActualPaymentItem, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "Calculate",
+    "RelativePath": "api/Forecast/CalculateAll",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ForecastRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ProjPractASP.Model.ForecastModule.ForecastResult",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "CalculateForecast",
+    "RelativePath": "api/Forecast/CalculateForecast",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ForecastRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.ForecastPaymentItem, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "AddContract",
+    "RelativePath": "api/Forecast/Contract",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Contract",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "EditContract",
+    "RelativePath": "api/Forecast/Contract",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Contract",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DeleteContract",
+    "RelativePath": "api/Forecast/Contract/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DuplicateContract",
+    "RelativePath": "api/Forecast/Contract/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetContracts",
+    "RelativePath": "api/Forecast/Contracts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.Contract, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "AddContractTerm",
+    "RelativePath": "api/Forecast/ContractTerm",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ContractTerms",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "EditContractTerm",
+    "RelativePath": "api/Forecast/ContractTerm",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ContractTerms",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DeleteContractTerm",
+    "RelativePath": "api/Forecast/ContractTerm/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DuplicateContractTerm",
+    "RelativePath": "api/Forecast/ContractTerm/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetContractTerms",
+    "RelativePath": "api/Forecast/ContractTerms",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.ContractTerms, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "ExportResultToExcel",
+    "RelativePath": "api/Forecast/ExportToExcel",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ForecastRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "ImportActualShipments",
+    "RelativePath": "api/Forecast/ImportActualShipments",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "clear",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "ImportOrderToSupplier",
+    "RelativePath": "api/Forecast/ImportOrders",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "clear",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "ImportSuppilerDebts",
+    "RelativePath": "api/Forecast/ImportSupplierDebts",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "clear",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "ImportSuppilers",
+    "RelativePath": "api/Forecast/ImportSuppliers",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "clear",
+        "Type": "System.Boolean",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetOrders",
+    "RelativePath": "api/Forecast/Orders",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.Order, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "AddOrderToSupplier",
+    "RelativePath": "api/Forecast/OrderToSupplier",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Order",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "EditOrderToSupplier",
+    "RelativePath": "api/Forecast/OrderToSupplier",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Order",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DeleteOrderToSupplier",
+    "RelativePath": "api/Forecast/OrderToSupplier/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DuplicateOrderToSupplier",
+    "RelativePath": "api/Forecast/OrderToSupplier/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetSummary",
+    "RelativePath": "api/Forecast/PaymentSummaryByDate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ForecastRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Controllers.PaymentSummaryByDateDto, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "AddShipmentShare",
+    "RelativePath": "api/Forecast/ShipmentShare",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ShipmentShareDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "EditShipmentShare",
+    "RelativePath": "api/Forecast/ShipmentShare",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.ShipmentShareDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DeleteShipmentShare",
+    "RelativePath": "api/Forecast/ShipmentShare/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DuplicateShipmentShare",
+    "RelativePath": "api/Forecast/ShipmentShare/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetShipmentShares",
+    "RelativePath": "api/Forecast/ShipmentShares",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.ShipmentShare, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "AddSupplier",
+    "RelativePath": "api/Forecast/Supplier",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Suppiler",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "EditSupplier",
+    "RelativePath": "api/Forecast/Supplier",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.Suppiler",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DeleteSupplier",
+    "RelativePath": "api/Forecast/Supplier/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DuplicateSupplier",
+    "RelativePath": "api/Forecast/Supplier/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "AddSupplierDebt",
+    "RelativePath": "api/Forecast/SupplierDebt",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.SuppilerDebt",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "EditSupplierDebt",
+    "RelativePath": "api/Forecast/SupplierDebt",
+    "HttpMethod": "PATCH",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "requestDto",
+        "Type": "ProjPractASP.Model.ForecastModule.SuppilerDebt",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DeleteSupplierDebt",
+    "RelativePath": "api/Forecast/SupplierDebt/{id}",
+    "HttpMethod": "DELETE",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "DuplicateSupplierDebt",
+    "RelativePath": "api/Forecast/SupplierDebt/{id}",
+    "HttpMethod": "PUT",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "id",
+        "Type": "System.Int32",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetSupplierDebts",
+    "RelativePath": "api/Forecast/SupplierDebts",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.SuppilerDebt, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "GetSuppliers",
+    "RelativePath": "api/Forecast/Suppliers",
+    "HttpMethod": "GET",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.List\u00601[[ProjPractASP.Model.ForecastModule.Suppiler, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
+  },
+  {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "Get",
     "RelativePath": "api/Home",
@@ -102,6 +926,43 @@
         "StatusCode": 200
       }
     ]
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "ClaimedForecastPayment",
+    "RelativePath": "api/Home/ClaimedForecastPayment",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "cS",
+        "Type": "ProjPractASP.Model.CS",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "ClaimedForecastPaymentFinCount",
+    "RelativePath": "api/Home/ClaimedForecastPaymentFinCount",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "sales",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
   },
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
@@ -291,6 +1152,48 @@
   },
   {
     "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "ForecastPaymentUploadExcelFile",
+    "RelativePath": "api/Home/ForecastPaymentUploadExcelFile",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
+    "Method": "ForecastPaymentUploadExcelFileRevDate",
+    "RelativePath": "api/Home/ForecastPaymentUploadExcelFileRevDate",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "file",
+        "Type": "Microsoft.AspNetCore.Http.IFormFile",
+        "IsRequired": false
+      },
+      {
+        "Name": "startDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      },
+      {
+        "Name": "endDate",
+        "Type": "System.DateTime",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.HomeController",
     "Method": "GetHome",
     "RelativePath": "api/Home/GetHome",
     "HttpMethod": "GET",
@@ -349,26 +1252,5 @@
       }
     ],
     "ReturnTypes": []
-  },
-  {
-    "ContainingType": "ProjPractASP.Controllers.WeatherForecastController",
-    "Method": "Get",
-    "RelativePath": "WeatherForecast",
-    "HttpMethod": "GET",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[ProjPractASP.WeatherForecast, ProjPractASP, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ],
-    "EndpointName": "GetWeatherForecast"
   }
 ]

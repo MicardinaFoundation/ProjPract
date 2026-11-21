@@ -42,5 +42,7 @@ namespace ProjPractASP.Data
         /// Сумма платежа
         /// </summary>
         public double PaymentCoust { get; set; }
+
+        public decimal Balance;
     }
 }

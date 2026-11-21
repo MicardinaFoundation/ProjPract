@@ -7,6 +7,7 @@ import VariantEdit from '@/components/variant/VariantEdit';
 import VariantTable from '@/components/variant/VariantTable';
 import VariantSearchForm from '@/components/variant/VariantSearchForm';
 import VariantTableSearch from '@/components/variant/VariantTableSearch';
+import { Helmet } from 'umi';
 
 const DocsPage = () => {
   const { data, setData, loadVariants, loadPaymentToInvoiceVariants, loadPaymentDebtors } = useModel('variantModel');
@@ -25,8 +26,11 @@ const DocsPage = () => {
   };
   return (
     <div>
-      
-        <VariantTableSearch />
+      <Helmet>
+        <title>Поиск платежей</title>
+      </Helmet>
+
+      <VariantTableSearch />
       {/* <Access accessible={!access.isAuth}>
         <Space>
           <span>User is not authorization</span>
