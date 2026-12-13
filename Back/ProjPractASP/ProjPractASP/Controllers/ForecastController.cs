@@ -4,6 +4,7 @@ using OfficeOpenXml.Style;
 using ProjPractASP.Data;
 using ProjPractASP.Model.ForecastModule;
 using ProjPractASP.Services.Forecast;
+using static ProjPractASP.Model.ForecastModule.SupplierBalanceDtos;
 
 namespace ProjPractASP.Controllers
 {
@@ -935,11 +936,261 @@ namespace ProjPractASP.Controllers
                 return StatusCode(500, $"Ошибка экспорта: {ex.Message}");
             }
         }
+        /// <summary>
+        /// Экспорт только баланса поставщика в xlsx
+        /// </summary>
+        [HttpPost("ExportBalanceToExcel")]
+        public IActionResult ExportBalanceToExcel([FromBody] SupplierBalanceRequestDto request)
+        {
+            try
+            {
+                var balance = Calculate(request);
+                var fileBytes = _exportService.ExportSupplierBalanceToExcel(balance);
 
+                string fileName = $"Баланс_поставщика_{request.MonthFrom}_{request.MonthTo}.xlsx";
+
+                return File(
+                    fileBytes,
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    fileName
+                );
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Ошибка экспорта баланса");
+                return StatusCode(500, $"Ошибка экспорта: {ex.Message}");
+            }
+        }
+
+        /// <summary>
+        /// Комбинированный экспорт: прогноз + баланс в одном файле
+        /// </summary>
+        [HttpPost("ExportCombinedToExcel")]
+        public IActionResult ExportCombinedToExcel([FromBody] CombinedExportRequestDto request)
+        {
+            try
+            {
+                // Расчёт прогноза
+                var forecast = _forecastService.Calculate(new ForecastRequestDto
+                {
+                    CalculationStartDate = request.CalculationStartDate,
+                    SuppilerCode = request.SuppilerCode,
+                    ContractCode = request.ContractCode,
+                });
+
+                // Расчёт баланса
+                var balance = Calculate(new SupplierBalanceRequestDto
+                {
+                    MonthFrom = request.MonthFrom,
+                    MonthTo = request.MonthTo,
+                    SupplierCodes = request.SupplierCodes,
+                });
+
+                var fileBytes = _exportService.ExportCombinedToExcel(forecast, balance);
+
+                string fileName = $"Прогноз_и_Баланс_{DateTime.Now:yyyyMMdd_HHmmss}.xlsx";
+
+                return File(
+                    fileBytes,
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    fileName
+                );
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Ошибка комбинированного экспорта");
+                return StatusCode(500, $"Ошибка экспорта: {ex.Message}");
+            }
+        }
         #endregion
 
 
         #endregion
+
+        #region РАСЧЁТ БАЛАНСА
+
+        #region General
+        [HttpPost("SupplierBalance")]
+        public SupplierBalanceResult Calculate(SupplierBalanceRequestDto request)
+        {
+            var months = GetMonthsRange(request.MonthFrom, request.MonthTo);
+            if (months.Count == 0)
+                return new SupplierBalanceResult();
+
+            // Дата расчёта = 1-е число первого месяца (если не задана явно)
+            DateTime calcDate = request.CalculationDate
+                ?? new DateTime(months[0].Year, months[0].Month, 1);
+
+            var supplierCodes = ResolveSupplierCodes(request.SupplierCodes);
+
+            var rows = new List<SupplierBalanceRow>();
+
+            foreach (var supplierCode in supplierCodes)
+            {
+                var contractCodes = GetContractCodes(supplierCode);
+
+                foreach (var contractCode in contractCodes)
+                {
+                    var forecast = _forecastService.Calculate(new ForecastRequestDto
+                    {
+                        CalculationStartDate = calcDate,
+                        SuppilerCode = supplierCode,
+                        ContractCode = contractCode,
+                    });
+
+                    // Долг на начало периода = долг на дату расчёта
+                    decimal debtStart = forecast.DebtOnStartDate;
+
+                    var supplier = _context.Suppilers
+                        .FirstOrDefault(s => s.SuppilerCode == supplierCode);
+
+                    foreach (var month in months)
+                    {
+                        var monthStart = new DateTime(month.Year, month.Month, 1);
+                        var monthEnd = monthStart.AddMonths(1).AddSeconds(-1);
+
+
+
+
+
+                        //Отгрузка факт (неоплаченная, из графика) за месяц
+                        decimal shipmentFact = forecast.ActualPayments
+                            .Where(p => p.ShipmentDate >= monthStart && p.ShipmentDate <= monthEnd)
+                            .Sum(p => p.PaymentAmount);
+                        //Отгрузка прогноз за месяц
+                        decimal shipmentForecast = forecast.ForecastPayments
+                            .Where(p => p.ForecastShipmentDate >= monthStart && p.ForecastShipmentDate <= monthEnd)
+                            .Sum(p => p.ForecastShipmentAmount);
+                        //Прогноз оплат за месяц (по факт. неоплаченным + по прогнозным отгрузкам)
+                        decimal paymentActual = forecast.ActualPayments
+                            .Where(p => p.ForecastPaymentDate >= monthStart && p.ForecastPaymentDate <= monthEnd)
+                            .Sum(p => p.PaymentAmount);
+
+                        decimal paymentForecast = forecast.ForecastPayments
+                            .Where(p => p.ForecastPaymentDate >= monthStart && p.ForecastPaymentDate <= monthEnd)
+                            .Sum(p => p.PaymentAmount);
+
+                        decimal paymentTotal = paymentActual + paymentForecast;
+                        decimal shipmentTotal = shipmentFact + shipmentForecast;
+
+
+
+
+
+                        //Долг на конец = Долг на начало + Отгрузки - Оплаты
+                        decimal debtEnd = debtStart + shipmentTotal - paymentTotal;
+
+                        rows.Add(new SupplierBalanceRow
+                        {
+                            SupplierCode = supplierCode,
+                            SupplierName = supplier?.SuppilerName ?? $"Поставщик {supplierCode}",
+                            ContractCode = contractCode,
+                            Month = $"{month.Year}.{month.Month:D2}",
+                            DebtStart = debtStart,
+                            ShipmentFact = shipmentFact,
+                            ShipmentForecast = shipmentForecast,
+                            ShipmentTotal = shipmentTotal,
+                            PaymentForecast = paymentTotal,
+                            DebtEnd = debtEnd,
+                        });
+
+                        // Долг  переносится на следующий месяц
+                        debtStart = debtEnd;
+                    }
+                }
+            }
+
+            return new SupplierBalanceResult
+            {
+                MonthFrom = request.MonthFrom,
+                MonthTo = request.MonthTo,
+                CalculationDate = calcDate,
+                Rows = rows,
+            };
+        }
+        #endregion
+
+        #region Вспомогательное
+        /// <summary>
+        /// Определить список поставщиков по фильтру (пусто = все)
+        /// </summary>
+        private List<long> ResolveSupplierCodes(List<long>? filter)
+        {
+            if (filter != null && filter.Count > 0)
+                return filter.Distinct().ToList();
+            //_context.SuppilerDebts
+            // Все поставщики, по которым есть данные
+            var fromShipments = _context.Shipments.Select(s => s.SuppilerCode);
+            var fromOrders = _context.Orders.Select(o => o.SuppilerCode);
+            var fromDebts = _context.SuppilerDebts.Select(d => d.SuppilerCode);
+
+            return fromShipments
+                .Union(fromOrders)
+                .Union(fromDebts)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Получить договоры поставщика (из отгрузок и заказов)
+        /// </summary>
+        private List<long> GetContractCodes(long supplierCode)
+        {
+            var fromShipments = _context.Shipments
+                .Where(s => s.SuppilerCode == supplierCode)
+                .Select(s => s.ContractCode);
+
+            var fromOrders = _context.Orders
+                .Where(o => o.SuppilerCode == supplierCode)
+                .Select(o => o.ContractCode);
+
+            var fromDebts = _context.SuppilerDebts
+                .Where(d => d.SuppilerCode == supplierCode)
+                .Select(d => d.ContractCode);
+
+            return fromShipments
+                .Union(fromOrders)
+                .Union(fromDebts)
+                .Distinct()
+                .OrderBy(x => x)
+                .ToList();
+        }
+
+        /// <summary>
+        /// Построить список месяцев между MonthFrom и MonthTo включительно
+        /// </summary>
+        private static List<DateOnly> GetMonthsRange(string monthFrom, string monthTo)
+        {
+            var result = new List<DateOnly>();
+            if (string.IsNullOrEmpty(monthFrom) || string.IsNullOrEmpty(monthTo))
+                return result;
+
+            var from = ParseMonth(monthFrom);
+            var to = ParseMonth(monthTo);
+            if (from > to) (from, to) = (to, from);
+
+            var current = from;
+            while (current <= to)
+            {
+                result.Add(current);
+                current = current.AddMonths(1);
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// Разобрать "2026.09" → DateOnly(2026-09-01)
+        /// </summary>
+        private static DateOnly ParseMonth(string yearMonth)
+        {
+            var parts = yearMonth.Split('.');
+            return new DateOnly(int.Parse(parts[0]), int.Parse(parts[1]), 1);
+        }
+        #endregion
+
+        #endregion
+
 
         private IActionResult? ValidateFile(IFormFile? file)
         {

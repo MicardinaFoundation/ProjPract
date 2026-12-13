@@ -17,9 +17,9 @@ export default defineConfig({
         { path: "/PaymentForecast", component: "PaymentForecast" },
         { path: "/SalesForecast", component: "SalesForecast" },
         { path: "/ForecastingCircust", component: "forecastingCircust" },
-        
       ],
     },
+    { path: "/balance", component: "BalanceIndex", layout: false, title: "дв",},
     { path: "/ForecastManager", component: "forecastManager", layout: false, title: "дв",},
     {
       path: "/join",
