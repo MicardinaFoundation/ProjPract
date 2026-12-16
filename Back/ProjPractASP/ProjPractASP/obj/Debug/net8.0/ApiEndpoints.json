@@ -363,6 +363,38 @@
   },
   {
     "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "ExportBalanceToExcel",
+    "RelativePath": "api/Forecast/ExportBalanceToExcel",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ProjPractASP.Model.ForecastModule.SupplierBalanceDtos\u002BSupplierBalanceRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "ExportCombinedToExcel",
+    "RelativePath": "api/Forecast/ExportCombinedToExcel",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ProjPractASP.Model.ForecastModule.CombinedExportRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
     "Method": "ExportResultToExcel",
     "RelativePath": "api/Forecast/ExportToExcel",
     "HttpMethod": "POST",
@@ -718,6 +750,32 @@
       }
     ],
     "ReturnTypes": []
+  },
+  {
+    "ContainingType": "ProjPractASP.Controllers.ForecastController",
+    "Method": "Calculate",
+    "RelativePath": "api/Forecast/SupplierBalance",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "ProjPractASP.Model.ForecastModule.SupplierBalanceDtos\u002BSupplierBalanceRequestDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "ProjPractASP.Model.ForecastModule.SupplierBalanceDtos\u002BSupplierBalanceResult",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "ProjPractASP.Controllers.ForecastController",

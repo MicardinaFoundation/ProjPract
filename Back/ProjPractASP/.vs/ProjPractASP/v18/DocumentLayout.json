@@ -3,32 +3,68 @@
   "WorkspaceRootPath": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\controllers\\forecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\controllers\\forecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\services\\forecast\\paymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\services\\forecast\\paymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\services\\forecast\\forecastexportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\services\\forecast\\forecastexportservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\services\\forecast\\paymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\services\\forecast\\paymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+<<<<<<< HEAD
+<<<<<<< HEAD
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\controllers\\forecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\controllers\\forecastcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+=======
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\supplierbalancedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\supplierbalancedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\supplierbalancedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\supplierbalancedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\services\\forecast\\dataimportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\services\\forecast\\dataimportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\combinedexportrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\combinedexportrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+<<<<<<< HEAD
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\supplierbalancedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\supplierbalancedtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+=======
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\forecastdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\forecastdtos.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\forecastshipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\forecastshipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
+<<<<<<< HEAD
+<<<<<<< HEAD
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\shipmentshare.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\shipmentshare.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+=======
+=======
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastpaymentmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastpaymentmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\services\\forecast\\dataimportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\services\\forecast\\dataimportcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\services\\forecast\\paymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\services\\forecast\\paymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\forecastshipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\forecastshipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -45,18 +81,19 @@
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\suppiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\suppiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\shipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\shipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\suppilerdebt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\suppilerdebt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\shipmentshare.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\shipmentshare.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\forecastshipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\forecastshipment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\contractterms.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -67,16 +104,36 @@
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\contract.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastpaymentmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastpaymentmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\suppiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\suppiler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\suppilerdebt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\suppilerdebt.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\forecastmodule\\combinedexportrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\model\\forecastmodule\\combinedexportrequestdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\services\\forecast\\ipaymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\services\\forecast\\ipaymentforecastservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\data\\variant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\data\\variant.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|solutionrelative:projpractasp\\data\\calculationdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A7CFBB2C-15D5-4BF3-B6C8-293222EA4C91}|ProjPractASP\\ProjPractASP.csproj|d:\\projets\\projpract\\back\\projpractasp\\projpractasp\\model\\varianthome.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -114,8 +171,72 @@
       "DocumentGroups": [
         {
           "DockedWidth": 277,
-          "SelectedChildIndex": 2,
+<<<<<<< HEAD
+<<<<<<< HEAD
+          "SelectedChildIndex": 6,
           "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+=======
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+              "Title": "CombinedExportRequestDto.cs",
+              "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\CombinedExportRequestDto.cs",
+              "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\CombinedExportRequestDto.cs",
+              "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\CombinedExportRequestDto.cs",
+              "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\CombinedExportRequestDto.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "WhenOpened": "2026-12-10T22:45:30.694Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+=======
+=======
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+              "WhenOpened": "2026-12-10T22:45:30.694Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+<<<<<<< HEAD
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+              "Title": "SupplierBalanceDtos.cs",
+              "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\SupplierBalanceDtos.cs",
+              "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\SupplierBalanceDtos.cs",
+              "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\SupplierBalanceDtos.cs",
+              "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\SupplierBalanceDtos.cs",
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "ViewState": "AgIAACEAAAAAAAAAAAA4wAoAAAAVAAAAAAAAAA==",
+=======
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAVAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAAVAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-10T16:25:00.648Z",
+              "EditorCaption": ""
+            },
             {
               "$type": "Document",
               "DocumentIndex": 1,
@@ -124,14 +245,22 @@
               "RelativeDocumentMoniker": "ProjPractASP\\Services\\Forecast\\ForecastExportService.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Services\\Forecast\\ForecastExportService.cs",
               "RelativeToolTip": "ProjPractASP\\Services\\Forecast\\ForecastExportService.cs",
-              "ViewState": "AgIAAMgAAAAAAAAAAAAawNoAAAAMAAAAAAAAAA==",
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "ViewState": "AgIAAEYBAAAAAAAAAAAAwIIBAAA0AAAAAAAAAA==",
+=======
+              "ViewState": "AgIAAD0AAAAAAAAAAAAEwEoAAAAMAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "ViewState": "AgIAAD0AAAAAAAAAAAAEwEoAAAAMAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-16T17:42:45.58Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "DataImportController.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Services\\Forecast\\DataImportController.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Services\\Forecast\\DataImportController.cs",
@@ -139,25 +268,32 @@
               "RelativeToolTip": "ProjPractASP\\Services\\Forecast\\DataImportController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAmAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-15T10:41:07.271Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-15T10:41:07.271Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "ForecastController.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\ForecastController.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Controllers\\ForecastController.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\ForecastController.cs",
               "RelativeToolTip": "ProjPractASP\\Controllers\\ForecastController.cs",
-              "ViewState": "AgIAAHABAAAAAAAAAAAIwIYBAAAMAAAAAAAAAA==",
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAPUDAAAAAAAAAAAAAA==",
+=======
+              "ViewState": "AgIAACMEAAAAAAAAAAAowEgEAAAgAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "ViewState": "AgIAACMEAAAAAAAAAAAowEgEAAAgAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-11-14T03:26:24.873Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 27,
               "Title": "20261114075149_ForecastAdd.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20261114075149_ForecastAdd.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Migrations\\20261114075149_ForecastAdd.cs",
@@ -169,33 +305,55 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 0,
+=======
+              "DocumentIndex": 7,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 7,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "PaymentForecastService.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Services\\Forecast\\PaymentForecastService.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Services\\Forecast\\PaymentForecastService.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Services\\Forecast\\PaymentForecastService.cs",
               "RelativeToolTip": "ProjPractASP\\Services\\Forecast\\PaymentForecastService.cs",
-              "ViewState": "AgIAABYAAAAAAAAAAAAwwBAAAABpAAAAAAAAAA==",
+              "ViewState": "AgIAAPYAAAAAAAAAAAAcwO4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T04:51:19.637Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-14T04:51:19.637Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "ForecastDtos.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\ForecastDtos.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\ForecastDtos.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\ForecastDtos.cs",
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\ForecastDtos.cs",
-              "ViewState": "AgIAAGgAAAAAAAAAAAAawHgAAABAAAAAAAAAAA==",
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "ViewState": "AgIAABAAAAAAAAAAAAAAADkAAAAgAAAAAAAAAA==",
+=======
+              "ViewState": "AgIAAGgAAAAAAAAAAAAvwHgAAABAAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "ViewState": "AgIAAGgAAAAAAAAAAAAvwHgAAABAAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T04:18:40.157Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-14T04:18:40.157Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 10,
+=======
+              "DocumentIndex": 8,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 8,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "ForecastShipment.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\ForecastShipment.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\ForecastShipment.cs",
@@ -203,24 +361,40 @@
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\ForecastShipment.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAAANAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T04:13:32.961Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-14T04:13:32.961Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 5,
+=======
+              "DocumentIndex": 20,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 20,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "CalculationDbContext.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\CalculationDbContext.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Data\\CalculationDbContext.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\CalculationDbContext.cs",
               "RelativeToolTip": "ProjPractASP\\Data\\CalculationDbContext.cs",
-              "ViewState": "AgIAAAQAAAAAAAAAAAAAABMAAAAlAAAAAAAAAA==",
+              "ViewState": "AgIAAAkAAAAAAAAAAAA5wAwAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-17T12:44:35.787Z"
+              "WhenOpened": "2026-07-17T12:44:35.787Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 18,
+=======
+              "DocumentIndex": 10,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 10,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "IPaymentForecastService.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Services\\Forecast\\IPaymentForecastService.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Services\\Forecast\\IPaymentForecastService.cs",
@@ -232,7 +406,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 19,
+=======
+              "DocumentIndex": 18,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 18,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "HomeController.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Controllers\\HomeController.cs",
@@ -245,7 +427,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 17,
+=======
+              "DocumentIndex": 9,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 9,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "Program.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Program.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Program.cs",
@@ -257,7 +447,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 26,
               "Title": "20260717131337_shareInit.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260717131337_shareInit.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Migrations\\20260717131337_shareInit.cs",
@@ -269,7 +459,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 25,
               "Title": "20260709110419_initVal.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260709110419_initVal.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Migrations\\20260709110419_initVal.cs",
@@ -281,7 +471,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 23,
               "Title": "20260709100344_initAuth2.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260709100344_initAuth2.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Migrations\\20260709100344_initAuth2.cs",
@@ -292,7 +482,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 24,
               "Title": "20260709093424_initAuth.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Migrations\\20260709093424_initAuth.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Migrations\\20260709093424_initAuth.cs",
@@ -305,23 +495,32 @@
         },
         {
           "DockedWidth": 135,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 14,
+=======
+              "DocumentIndex": 12,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 12,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "Suppiler.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\Suppiler.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\Suppiler.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\Suppiler.cs",
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\Suppiler.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAgAAAARAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T03:28:27.359Z"
+              "WhenOpened": "2026-11-14T03:28:27.359Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 11,
               "Title": "Order.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\Order.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\Order.cs",
@@ -329,12 +528,19 @@
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\Order.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAAABsAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T04:01:41.886Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-14T04:01:41.886Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 12,
+=======
+              "DocumentIndex": 17,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 17,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "Contract.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\Contract.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\Contract.cs",
@@ -342,11 +548,20 @@
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\Contract.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABIAAAAgAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T03:34:36.951Z"
+              "WhenOpened": "2026-11-14T03:34:36.951Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 8,
+=======
+              "DocumentIndex": 13,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 13,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "Shipment.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\Shipment.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\Shipment.cs",
@@ -354,11 +569,20 @@
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\Shipment.cs",
               "ViewState": "AgIAAAUAAAAAAAAAAAAqwCIAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T03:55:58.529Z"
+              "WhenOpened": "2026-11-14T03:55:58.529Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 15,
+=======
+              "DocumentIndex": 14,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 14,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "SuppilerDebt.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\SuppilerDebt.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\SuppilerDebt.cs",
@@ -366,48 +590,83 @@
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\SuppilerDebt.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABcAAAAhAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T03:52:20.913Z"
+              "WhenOpened": "2026-11-14T03:52:20.913Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 7,
+=======
+              "DocumentIndex": 15,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 15,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "ShipmentShare.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\ShipmentShare.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\ShipmentShare.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\ShipmentShare.cs",
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\ShipmentShare.cs",
-              "ViewState": "AgIAAAwAAAAAAAAAAAAiwCAAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAABIAAAAAAAAAAAAAACAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T04:08:55.453Z"
+              "WhenOpened": "2026-11-14T04:08:55.453Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 11,
+=======
+              "DocumentIndex": 16,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 16,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "ContractTerms.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\ContractTerms.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastModule\\ContractTerms.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastModule\\ContractTerms.cs",
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastModule\\ContractTerms.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAAAjAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABgAAAAjAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-11-14T03:42:26.895Z"
+              "WhenOpened": "2026-11-14T03:42:26.895Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 13,
+=======
+              "DocumentIndex": 5,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 5,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "ForecastPaymentModel.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastPaymentModel.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\ForecastPaymentModel.cs",
               "ToolTip": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\ForecastPaymentModel.cs",
               "RelativeToolTip": "ProjPractASP\\Model\\ForecastPaymentModel.cs",
-              "ViewState": "AgIAAKcAAAAAAAAAAAA0wAsBAAAAAAAAAAAAAA==",
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsBAAAAAAAAAAAAAA==",
+=======
+              "ViewState": "AgIAAPoAAAAAAAAAAAAuwAsBAAAAAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "ViewState": "AgIAAPoAAAAAAAAAAAAuwAsBAAAAAAAAAAAAAA==",
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-17T14:55:06.854Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 21,
               "Title": "VariantHome.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Model\\VariantHome.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Model\\VariantHome.cs",
@@ -419,7 +678,15 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+<<<<<<< HEAD
+<<<<<<< HEAD
+              "DocumentIndex": 20,
+=======
+              "DocumentIndex": 19,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
+=======
+              "DocumentIndex": 19,
+>>>>>>> f3deaa5c401720cecf8f3952dea010764c946426
               "Title": "Variant.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\Variant.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Data\\Variant.cs",
@@ -431,7 +698,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 22,
               "Title": "ShareValueVariant.cs",
               "DocumentMoniker": "D:\\Projets\\ProjPract\\Back\\ProjPractASP\\ProjPractASP\\Data\\ShareValueVariant.cs",
               "RelativeDocumentMoniker": "ProjPractASP\\Data\\ShareValueVariant.cs",

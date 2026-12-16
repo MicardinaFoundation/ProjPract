@@ -1473,6 +1473,116 @@
         }
       }
     },
+    "/api/Forecast/ExportBalanceToExcel": {
+      "post": {
+        "tags": [
+          "Forecast"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierBalanceRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierBalanceRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierBalanceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Forecast/ExportCombinedToExcel": {
+      "post": {
+        "tags": [
+          "Forecast"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CombinedExportRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CombinedExportRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/CombinedExportRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK"
+          }
+        }
+      }
+    },
+    "/api/Forecast/SupplierBalance": {
+      "post": {
+        "tags": [
+          "Forecast"
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierBalanceRequestDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierBalanceRequestDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/SupplierBalanceRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "text/plain": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierBalanceResult"
+                }
+              },
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierBalanceResult"
+                }
+              },
+              "text/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SupplierBalanceResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/Home/CompanyView": {
       "get": {
         "tags": [
@@ -2302,6 +2412,40 @@
         },
         "additionalProperties": false
       },
+      "CombinedExportRequestDto": {
+        "type": "object",
+        "properties": {
+          "calculationStartDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "suppilerCode": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "contractCode": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "monthFrom": {
+            "type": "string",
+            "nullable": true
+          },
+          "monthTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "supplierCodes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "CompanyAddDto": {
         "type": "object",
         "properties": {
@@ -2694,6 +2838,104 @@
             "format": "date-time"
           },
           "debtAmount": {
+            "type": "number",
+            "format": "double"
+          }
+        },
+        "additionalProperties": false
+      },
+      "SupplierBalanceRequestDto": {
+        "type": "object",
+        "properties": {
+          "monthFrom": {
+            "type": "string",
+            "nullable": true
+          },
+          "monthTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "supplierCodes": {
+            "type": "array",
+            "items": {
+              "type": "integer",
+              "format": "int64"
+            },
+            "nullable": true
+          },
+          "calculationDate": {
+            "type": "string",
+            "format": "date-time",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SupplierBalanceResult": {
+        "type": "object",
+        "properties": {
+          "monthFrom": {
+            "type": "string",
+            "nullable": true
+          },
+          "monthTo": {
+            "type": "string",
+            "nullable": true
+          },
+          "calculationDate": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SupplierBalanceRow"
+            },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "SupplierBalanceRow": {
+        "type": "object",
+        "properties": {
+          "supplierCode": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "supplierName": {
+            "type": "string",
+            "nullable": true
+          },
+          "contractCode": {
+            "type": "integer",
+            "format": "int64"
+          },
+          "month": {
+            "type": "string",
+            "nullable": true
+          },
+          "debtStart": {
+            "type": "number",
+            "format": "double"
+          },
+          "shipmentFact": {
+            "type": "number",
+            "format": "double"
+          },
+          "shipmentForecast": {
+            "type": "number",
+            "format": "double"
+          },
+          "shipmentTotal": {
+            "type": "number",
+            "format": "double"
+          },
+          "paymentForecast": {
+            "type": "number",
+            "format": "double"
+          },
+          "debtEnd": {
             "type": "number",
             "format": "double"
           }

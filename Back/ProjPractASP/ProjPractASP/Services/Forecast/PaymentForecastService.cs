@@ -58,6 +58,8 @@ namespace ProjPractASP.Services.Forecast
 
             result.DebtOnStartDate = debt.DebtAmount;
 
+
+
             //Выбрать массив неоплаченных отгрузок
             //<para>Отбираем от последнего по дате, пока сумма не станет >= долга</para>
             List<Shipment> shipments = _context.Shipments
@@ -188,7 +190,7 @@ namespace ProjPractASP.Services.Forecast
                     if (sharePercent == 0) continue;
 
                     //Сумма отгрузки в данном месяце
-                    decimal mountAmount = Math.Round(order.OrderAmount * sharePercent, 0, MidpointRounding.AwayFromZero)/100;
+                    decimal mountAmount = Math.Round(order.OrderAmount * sharePercent, 0, MidpointRounding.AwayFromZero) / 100;
 
                     //Количество каледарных дней в месяце
                     int daysInMouth = DateTime.DaysInMonth(mouth.Year, mouth.Month);
@@ -198,7 +200,7 @@ namespace ProjPractASP.Services.Forecast
 
                     //Остаток от деления (распределяем на первые дни)
                     decimal remainder = mountAmount - dailyAmount * daysInMouth;
-                     
+
                     for (int day = 1; day <= daysInMouth; day++)
                     {
                         var shipmentDate = new DateTime(mouth.Year, mouth.Month, day);
@@ -233,7 +235,6 @@ namespace ProjPractASP.Services.Forecast
                 .ThenBy(x => x.ForecastShipmentDate)
                 .ToList();
         }
-
 
 
         #region ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ
